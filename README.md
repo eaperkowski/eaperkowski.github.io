@@ -23,8 +23,9 @@ jekyll serve
 
 - `_layouts/default.html` and `_includes/` hold the shared Liquid Glass layout, sidebar, navigation, and document head.
 - `assets/css/style.css` holds the light and dark themes, glass surfaces, sticky sidebar, and stacked mobile layout.
-- `assets/js/theme.js` stores the light or dark mode choice and updates the toggle.
+- `assets/js/theme.js` follows the system light or dark preference on each load, keeps the manual toggle for the current page, and updates if the system preference changes while the page is open.
 - `index.html`, `research/`, `publications/`, `teaching/`, `blog/`, and `cv/` hold the page copy.
-- `images/profile.png` is the circular headshot.
+- `images/profile_field.jpg` is the circular headshot. Other files in `images/` are section photos and figures.
+- `_data/scholar_metrics.json` holds the Google Scholar citation, h-index, and i10-index values shown on the Publications page. Update the numbers and `as_of` date there by hand.
 - `files/cv.pdf` is the public CV.
 - `files/papers/` and `files/bib/` hold paper PDFs and BibTeX entries.
