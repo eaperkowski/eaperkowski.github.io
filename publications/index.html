@@ -7,7 +7,13 @@ description: "Peer-reviewed papers, manuscripts in review, other publications, a
 ---
 <h2>Publications</h2>
 <p class="lede">Below is a list of my peer-reviewed papers, manuscripts in review, other publications, and published datasets. My name is in bold, and &dagger; marks a student mentee.</p>
-<p class="metrics">As of December 16, 2026: 212 citations, h-index 7, i10-index 7 (<a class="inline" href="https://scholar.google.com/citations?user=brocRHQAAAAJ&amp;hl=en">Google Scholar</a>).</p>
+{% assign metrics = site.data.scholar_metrics %}
+<div class="scholar-metrics" aria-label="Google Scholar metrics">
+  <a class="metric glass" href="{{ metrics.profile_url }}"><span class="val">{{ metrics.citations }}</span><span class="lbl">Citations</span></a>
+  <a class="metric glass" href="{{ metrics.profile_url }}"><span class="val">{{ metrics.h_index }}</span><span class="lbl">h-index</span></a>
+  <a class="metric glass" href="{{ metrics.profile_url }}"><span class="val">{{ metrics.i10_index }}</span><span class="lbl">i10-index</span></a>
+</div>
+<p class="metrics-note">Google Scholar metrics as of {{ metrics.as_of }}. <a class="inline" href="{{ metrics.profile_url }}">View my Google Scholar profile &rarr;</a></p>
 <div class="jump"><a href="#peer">Peer-reviewed (11)</a><a href="#review">In review (4)</a><a href="#other">Other publications</a><a href="#datasets">Datasets (7)</a></div>
 
 <h3 id="peer">Peer-reviewed Journal Articles</h3>
