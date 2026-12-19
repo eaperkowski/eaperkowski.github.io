@@ -5,15 +5,33 @@
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
-  <div class="frame">
-    {% include sidebar.html %}
-    <div class="right">
-      {% include nav.html %}
-      <main id="content">
-        {{ content }}
-      </main>
-      <footer>&copy; 2026 Evan A. Perkowski</footer>
+  <div class="bg" aria-hidden="true">
+    <div class="orb a5"></div>
+    <div class="orb a1"></div>
+    <div class="orb a2"></div>
+    <div class="orb a3"></div>
+    <div class="orb a4"></div>
+    <div class="orb a6"></div>
+    <div class="orb a7"></div>
+  </div>
+  <div class="wrap">
+    {% include nav.html %}
+    <div class="frame">
+      {% include sidebar.html %}
+      <div class="right">
+        <main id="content">
+          {% if page.nav == 'home' %}
+            {{ content }}
+          {% else %}
+            <article class="card glass">
+              {{ content }}
+            </article>
+          {% endif %}
+        </main>
+        <footer>&copy; 2026 Evan A. Perkowski</footer>
+      </div>
     </div>
   </div>
+  <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
 </body>
 </html>
