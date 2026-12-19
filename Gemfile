@@ -1,13 +1,6 @@
-source 'https://rubygems.org'
+source "https://rubygems.org"
 
-group :jekyll_plugins do
-  gem 'jekyll'
-  gem 'jekyll-feed'
-  gem 'jekyll-sitemap'
-  gem 'jekyll-redirect-from'
-  gem 'jemoji'
-  gem 'webrick', '~> 1.8'
-end
-
-gem 'github-pages'
-gem 'connection_pool', '2.5.0'
+# Local preview only. GitHub Pages builds this repository with its
+# native Jekyll support and does not need extra plugins.
+gem "jekyll", "~> 4.3"
+gem "webrick", "~> 1.8"

@@ -1,0 +1,8 @@
+<nav aria-label="Primary">
+  <a href="{{ '/' | relative_url }}"{% if page.nav == 'home' %} class="current" aria-current="page"{% endif %}>Home</a>
+  <a href="{{ '/research/' | relative_url }}"{% if page.nav == 'research' %} class="current" aria-current="page"{% endif %}>Research</a>
+  <a href="{{ '/publications/' | relative_url }}"{% if page.nav == 'publications' %} class="current" aria-current="page"{% endif %}>Publications</a>
+  <a href="{{ '/teaching/' | relative_url }}"{% if page.nav == 'teaching' %} class="current" aria-current="page"{% endif %}>Teaching</a>
+  <a href="{{ '/blog/' | relative_url }}"{% if page.nav == 'blog' %} class="current" aria-current="page"{% endif %}>Blog</a>
+  <a href="{{ '/cv/' | relative_url }}"{% if page.nav == 'cv' %} class="current" aria-current="page"{% endif %}>CV</a>
+</nav>
