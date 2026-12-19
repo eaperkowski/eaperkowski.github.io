@@ -21,8 +21,9 @@ jekyll serve
 
 ## Files
 
-- `_layouts/default.html` and `_includes/` hold the shared Option C sidebar, navigation, and document head.
-- `assets/css/style.css` holds the site styles, including the stacked mobile layout.
+- `_layouts/default.html` and `_includes/` hold the shared Liquid Glass layout, sidebar, navigation, and document head.
+- `assets/css/style.css` holds the light and dark themes, glass surfaces, sticky sidebar, and stacked mobile layout.
+- `assets/js/theme.js` stores the light or dark mode choice and updates the toggle.
 - `index.html`, `research/`, `publications/`, `teaching/`, `blog/`, and `cv/` hold the page copy.
 - `images/profile.png` is the circular headshot.
 - `files/cv.pdf` is the public CV.
