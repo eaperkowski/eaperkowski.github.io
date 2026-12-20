@@ -627,3 +627,65 @@ h3.sec { margin-top: 40px; }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto; }
 }
+
+/* Research page: Research, Systems & Methods, and Open Data & Code as separate glass sections */
+/* main > .pages margin left at the site default so the homepage is unchanged */
+.card h2.sm { margin: 0 0 16px; }
+
+/* Central question spanning the full width of the Research section */
+.question.question-full { margin: 36px 0 4px; }
+.question.question-full p { font-size: 23px; line-height: 1.45; max-width: 44em; }
+.research-sec .themes-head { margin-top: 40px; }
+
+/* Option A: Systems & Methods text in its current 2 x 2 arrangement, photos in a row along the bottom */
+.methods.methods-wide { gap: 26px 48px; }
+.methods.methods-wide .m p { font-size: 16px; }
+.bottom-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 38px;
+  margin-top: 36px;
+}
+
+/* Option B: one row per method, text on the left and its image on the right */
+.method-rows { display: flex; flex-direction: column; }
+.mrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 38px;
+  align-items: center;
+  padding: 26px 0;
+  border-top: 1px solid var(--rule);
+}
+.mrow:first-child { padding-top: 10px; border-top: 0; }
+.mrow:last-child { padding-bottom: 4px; }
+.mrow .m h4 { font-size: 19px; margin: 0 0 8px; }
+.mrow .m p { font-size: 16px; line-height: 1.62; margin: 0; color: var(--ink-soft); }
+.mrow > figure.media { width: 100%; }
+
+/* Code-related placeholder for the Nutrient Network site photo */
+.placeholder-media .placeholder { aspect-ratio: 4 / 3; }
+.code-placeholder .code-mark {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--accent-2);
+  letter-spacing: -.02em;
+}
+
+@media (max-width: 980px) {
+  .mrow { grid-template-columns: 1fr; gap: 18px; align-items: start; }
+  .mrow > figure.media { max-width: 420px; }
+  .bottom-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .question.question-full p { font-size: 20px; }
+}
+@media (max-width: 560px) {
+  .bottom-row { grid-template-columns: 1fr; }
+  .question.question-full p { font-size: 19px; }
+}
+
+/* Research card: single photo placeholder on the right, top edge aligned with the first line of the intro paragraph */
+@media (min-width: 981px) {
+  .research-sec .block.intro > figure.photo-placeholder { margin-top: calc(42px * 1.08 + 18px); }
+}
