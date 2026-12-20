@@ -16,7 +16,7 @@
   </div>
   <div class="wrap">
     {% include nav.html %}
-    <div class="frame">
+    <div class="frame{% if page.nav == 'home' %} about-frame{% endif %}">
       {% include sidebar.html %}
       <div class="right">
         <main id="content">
@@ -33,5 +33,8 @@
     </div>
   </div>
   <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+  {% if page.nav == 'home' %}
+  <script src="{{ '/assets/js/about-scroll.js' | relative_url }}"></script>
+  {% endif %}
 </body>
 </html>

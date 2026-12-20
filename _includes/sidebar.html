@@ -1,10 +1,17 @@
-<aside class="sidebar glass">
+<aside class="sidebar glass{% if page.nav == 'home' %} about-panel{% endif %}">
+  {% if page.nav == 'home' %}<div class="id-col">{% endif %}
   <div class="portrait">
     <img src="{{ '/images/profile_field.jpg' | relative_url }}" alt="Portrait of Evan A. Perkowski" width="200" height="200">
   </div>
   <h1>Evan A. Perkowski, Ph.D.</h1>
   <p class="tag">Plant Ecophysiologist &amp; Ecosystem Ecologist</p>
   <p class="aff">Texas Tech University<br>Lubbock, TX</p>
+  {% if page.nav == 'home' %}
+  <div class="about-copy" id="about">
+    <h2>About me</h2>
+    <p class="lede">I am a plant ecophysiologist and terrestrial ecosystem ecologist working at the intersection of biogeochemical cycling, nutrient acquisition strategy, and photosynthetic acclimation to understand how nutrient availability and plant nutrient uptake influence plant responses to global change. As a Postdoctoral Research Associate in the Smith Plant Ecophysiology Lab at Texas Tech University, my research examines how nitrogen (N) and phosphorus (P) availability influence plant resource economics, allocation tradeoffs, and photosynthetic acclimation responses to environmental change.</p>
+  </div>
+  {% endif %}
   <ul class="profile">
     <li><a href="mailto:evan.a.perkowski@ttu.edu"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg><span>Email</span></a></li>
     <li><a href="https://scholar.google.com/citations?user=brocRHQAAAAJ&amp;hl=en"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg><span>Google Scholar</span></a></li>
@@ -14,4 +21,5 @@
     <li><a href="https://bsky.app/profile/eaperkowski.bsky.social"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></svg><span>Bluesky</span></a></li>
     <li><a href="https://twitter.com/EvanPerkowski"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span>X</span></a></li>
   </ul>
+  {% if page.nav == 'home' %}</div>{% endif %}
 </aside>

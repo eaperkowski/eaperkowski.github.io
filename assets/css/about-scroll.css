@@ -1,0 +1,183 @@
+/* ---- About me scroll transition ----
+   At y = 0: full-width compact liquid-glass About me panel (identity on left, About me on right),
+   external links hidden, My Research directly below at the exact same full width.
+   On scroll: panel shuttles smoothly to sidebar width, About me dissolves cleanly without clipping
+   or fragments, external links populate into the sidebar, and My Research smoothly narrows from
+   full width to the right column beside the sidebar and glides into top-alignment at y = 500. */
+
+.about-frame {
+  --p: 0;
+  --q: 0;
+  --links: 0;
+}
+
+@media (min-width: 981px) {
+  html.about-js .about-frame {
+    display: block;
+    position: relative;
+  }
+
+  /* Sticky panel on the left: full width (fw) at y = 0, narrows smoothly to sidebar width (sw). */
+  html.about-js .about-panel {
+    width: calc(var(--sw) + (1 - var(--p)) * (var(--fw) - var(--sw)));
+    overflow: hidden;
+    z-index: 3;
+    will-change: width;
+  }
+
+  /* Right column (My Research and sections below): starts at full width (fw, left: 0) sharing
+     the About me panel's left and right edges, then smoothly narrows to the right column beside
+     the sidebar (left: sw + gap, width: fw - sw - gap) with its right edge fixed. */
+  html.about-js .about-frame > .right {
+    opacity: 1;
+    position: absolute;
+    top: var(--right-top, 500px);
+    left: calc(var(--q) * (var(--sw) + var(--gap)));
+    width: calc(var(--fw) - var(--q) * (var(--sw) + var(--gap)));
+    will-change: transform, left, width;
+  }
+
+  /* Identity keeps the sidebar's exact width and wrapping at every point of the transition. */
+  html.about-js .id-col {
+    width: calc(var(--sw) - 2px - var(--pad-l) - var(--pad-r));
+    margin-left: calc(-1 * var(--pad-l));
+    padding: 0 var(--pad-r) 0 var(--pad-l);
+    box-sizing: content-box;
+  }
+
+  /* About me copy sits to the right of the identity column inside the open panel. */
+  html.about-js .about-copy {
+    position: absolute;
+    left: var(--copy-left);
+    top: var(--copy-top);
+    width: var(--copy-w);
+    text-align: left;
+    transform-origin: left center;
+    will-change: opacity, transform;
+  }
+
+  .about-copy h2 {
+    font-size: 42px;
+    line-height: 1.08;
+    letter-spacing: -.035em;
+    font-weight: 600;
+    margin: 0 0 18px;
+    color: var(--ink);
+  }
+  .about-copy p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 17px;
+    line-height: 1.74;
+  }
+
+  /* External links: hidden at y = 0, smoothly expanded and revealed as the sidebar forms. */
+  html.about-js .about-panel .profile {
+    overflow: hidden;
+    will-change: height, opacity;
+  }
+  html.about-js .about-panel .profile li {
+    will-change: opacity, transform;
+  }
+}
+
+/* On narrower desktop viewports (981-1160px), stack card media below text so the My Research
+   column stays wide and readable when beside the 312px sidebar. */
+@media (min-width: 981px) and (max-width: 1160px) {
+  html.about-js .about-frame .withmedia {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  html.about-js .about-frame .withmedia > .stack,
+  html.about-js .about-frame .withmedia > figure.media {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 980px) {
+  /* Mobile: identity and full About me share one glass card at y = 0, with external links hidden.
+     The About me paragraph is NEVER clipped or truncated. As the user scrolls down, the external
+     links smoothly populate below the complete About me paragraph, flowing continuously into My Research. */
+  html.about-js .about-copy {
+    text-align: left;
+    height: auto;
+    opacity: 1;
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+  }
+  .about-copy h2 {
+    font-size: 34px;
+    line-height: 1.08;
+    letter-spacing: -.035em;
+    font-weight: 600;
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+  .about-copy p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+  html.about-js .about-panel .profile {
+    overflow: hidden;
+    will-change: height, opacity;
+  }
+  html.about-js .about-panel .profile li {
+    will-change: opacity, transform;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-copy h2 { font-size: 30px; }
+}
+
+/* Reduced motion: zero continuous motion or transitions.
+   At scroll top, About me is open at full width with external links hidden and My Research
+   full-width below it. Once scrolled past the threshold (.rm-scrolled), switches cleanly
+   without animation to the sticky sidebar with links and right-column My Research. */
+@media (prefers-reduced-motion: reduce) and (min-width: 981px) {
+  html.about-js .about-frame {
+    display: block;
+    position: relative;
+  }
+  html.about-js .about-panel {
+    width: var(--fw);
+    overflow: hidden;
+    will-change: auto;
+  }
+  html.about-js .about-frame > .right {
+    position: absolute;
+    top: var(--rm-top-open, 420px);
+    left: 0;
+    width: var(--fw);
+    transform: none;
+    will-change: auto;
+  }
+  html.about-js .about-frame.rm-scrolled .about-panel {
+    width: var(--sw);
+    overflow: auto;
+  }
+  html.about-js .about-frame.rm-scrolled > .right {
+    top: var(--rm-top-scrolled, 160px);
+    left: calc(var(--sw) + var(--gap));
+    width: calc(var(--fw) - var(--sw) - var(--gap));
+  }
+  html.about-js .about-frame.rm-scrolled .about-copy {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 980px) {
+  html.about-js .about-copy { height: auto; opacity: 1; margin-top: 26px; padding-top: 22px; }
+  html.about-js .about-panel .profile { will-change: auto; }
+  html.about-js .about-panel .profile li { will-change: auto; }
+}
+
+/* Measurement helper: temporarily restore grid so sidebar natural width can be read */
+html.about-js .about-frame.measuring { display: grid; }
+html.about-js .about-frame.measuring .about-panel { width: auto; }
+
+/* Never show a horizontal scrollbar. */
+html.about-js, html.about-js body { overflow-x: clip; }
