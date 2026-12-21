@@ -476,6 +476,11 @@ a:focus-visible, .btn:focus-visible, .theme-toggle:focus-visible, .nav-links a:f
   /* Research intro placeholder keeps its approved alignment with the first line of the intro paragraph */
   .research-sec .block.withmedia.intro { align-items: start; }
 }
+/* Homepage My Research: the tall stack of three photos would push the heading and text down if
+   centered, so keep this section top-aligned, flush with the top of the first figure. */
+@media (min-width: 981px) {
+  .withmedia.research { align-items: start; }
+}
 .withmedia > .txt { min-width: 0; }
 .withmedia > .txt > p:last-child { margin-bottom: 0; }
 .stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }

@@ -1,13 +1,15 @@
-/* ---- About me scroll transition ----
+/* ---- About me split scroll ----
    At y = 0: full-width compact liquid-glass About me panel (identity on left, About me on right),
    external links hidden, My Research directly below at the exact same full width.
-   On scroll: panel shuttles smoothly to sidebar width, About me dissolves cleanly without clipping
-   or fragments, external links populate into the sidebar, and My Research smoothly narrows from
-   full width to the right column beside the sidebar and glides into top-alignment at y = 500. */
+   On scroll: the unified panel splits into two glass cards. The left part narrows into the sticky
+   sidebar and the external links populate it as before. The About me copy is the first card of the
+   right column: it stays fully visible, takes the right-column width and alignment, and scrolls
+   naturally with the page above My Research, which narrows to the same column right below it. */
 
 .about-frame {
   --p: 0;
   --q: 0;
+  --s: 0;
   --links: 0;
 }
 
@@ -24,10 +26,17 @@
     z-index: 3;
     will-change: width;
   }
+  /* While the panel is still joined to the About me surface (seam inside one shape), square off
+     the panel's right corners so the seam has no notches; they round again as the gap opens,
+     and stay round at y = 0 when the panel alone forms the outer right edge. */
+  html.about-js .about-panel {
+    border-top-right-radius: var(--pr-r, 32px);
+    border-bottom-right-radius: var(--pr-r, 32px);
+  }
 
-  /* Right column (My Research and sections below): starts at full width (fw, left: 0) sharing
-     the About me panel's left and right edges, then smoothly narrows to the right column beside
-     the sidebar (left: sw + gap, width: fw - sw - gap) with its right edge fixed. */
+  /* Right column (About me card, My Research and sections below): starts at full width (fw, left: 0)
+     sharing the About me panel's left and right edges, then smoothly narrows to the right column
+     beside the sidebar (left: sw + gap, width: fw - sw - gap) with its right edge fixed. */
   html.about-js .about-frame > .right {
     opacity: 1;
     position: absolute;
@@ -45,15 +54,53 @@
     box-sizing: content-box;
   }
 
-  /* About me copy sits to the right of the identity column inside the open panel. */
-  html.about-js .about-copy {
-    position: absolute;
-    left: var(--copy-left);
-    top: var(--copy-top);
-    width: var(--copy-w);
+  /* About me card: first card of the right column. Its glass surface is drawn on a ::before layer
+     which is revealed (--clip-l) to the right of the panel's moving right edge, so at y = 0 only the unified panel is visible. */
+  html.about-js .right .about-copy.about-card {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+    min-height: var(--open-h);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
     text-align: left;
-    transform-origin: left center;
-    will-change: opacity, transform;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    /* Spacing below the unified panel is 28px at y = 0; settled cards are spaced 22px apart. */
+    margin-bottom: calc(6px * (1 - var(--s)));
+  }
+  html.about-js .right .about-copy.about-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--glass-fill);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 var(--glass-inset-top),
+      inset 1px 0 0 var(--glass-inset-left),
+      inset 0 -1px 0 var(--glass-inset-bottom),
+      var(--glass-shadow);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    backdrop-filter: blur(28px) saturate(160%);
+    opacity: 1;
+    /* Reveal the card surface only to the right of the narrowing panel's right edge, so the part
+       of the About me area the panel has left behind always has a glass surface, and the card's
+       own left edge and border appear only once the gap has opened. */
+    clip-path: inset(0 0 0 var(--clip-l, 100%) round var(--clip-r, 30px) 30px 30px var(--clip-r, 30px));
+    pointer-events: none;
+  }
+  html.about-js .right .about-copy.about-card > h2,
+  html.about-js .right .about-copy.about-card > p {
+    width: var(--text-w, auto);
+    max-width: 100%;
+    transform: translateX(var(--dx, 0px));
   }
 
   .about-copy h2 {
@@ -70,10 +117,6 @@
     font-size: 17px;
     line-height: 1.74;
   }
-
-  /* Vertically center the About me heading and text within the open panel at y = 0.
-     --copy-top is set by about-scroll.js from the measured panel and copy heights. */
-  html.about-js .about-copy { top: var(--copy-top); }
 
   /* External links: hidden at y = 0, smoothly expanded and revealed as the sidebar forms. */
   html.about-js .about-panel .profile {
@@ -135,10 +178,11 @@
   .about-copy h2 { font-size: 30px; }
 }
 
-/* Reduced motion: zero continuous motion or transitions.
+/* Reduced motion: no continuous motion.
    At scroll top, About me is open at full width with external links hidden and My Research
    full-width below it. Once scrolled past the threshold (.rm-scrolled), switches cleanly
-   without animation to the sticky sidebar with links and right-column My Research. */
+   without animation to the split state: sticky sidebar with links, and the About me card at the
+   top of the right column above My Research. */
 @media (prefers-reduced-motion: reduce) and (min-width: 981px) {
   html.about-js .about-frame {
     display: block;
@@ -165,11 +209,6 @@
     top: var(--rm-top-scrolled, 160px);
     left: calc(var(--sw) + var(--gap));
     width: calc(var(--fw) - var(--sw) - var(--gap));
-  }
-  html.about-js .about-frame.rm-scrolled .about-copy {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
   }
 }
 
