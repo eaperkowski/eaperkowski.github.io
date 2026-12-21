@@ -179,7 +179,12 @@
       set('--pad-r', cs.paddingRight);
       set('--copy-left', copyLeft + 'px');
       set('--copy-w', copyW + 'px');
-      set('--copy-top', '44px');
+      // Vertically center the About me copy in the open panel: split the free space inside
+      // the panel's padding equally above and below the copy.
+      var copyH = copy.getBoundingClientRect().height;
+      var openInnerH = openH - px(cs.borderTopWidth) - px(cs.borderBottomWidth) - px(cs.paddingTop) - px(cs.paddingBottom);
+      var copyTop = px(cs.paddingTop) + Math.max(0, (openInnerH - copyH) / 2);
+      set('--copy-top', copyTop.toFixed(1) + 'px');
 
       // Scroll schedule:
       // [0 .. 100]       : About me dissolves smoothly in sync with panel narrowing so the panel

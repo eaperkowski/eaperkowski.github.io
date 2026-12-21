@@ -71,6 +71,10 @@
     line-height: 1.74;
   }
 
+  /* Vertically center the About me heading and text within the open panel at y = 0.
+     --copy-top is set by about-scroll.js from the measured panel and copy heights. */
+  html.about-js .about-copy { top: var(--copy-top); }
+
   /* External links: hidden at y = 0, smoothly expanded and revealed as the sidebar forms. */
   html.about-js .about-panel .profile {
     overflow: hidden;

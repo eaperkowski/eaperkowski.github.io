@@ -303,11 +303,12 @@ main { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
   margin-bottom: 8px;
 }
 .blogitem .t {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-size: 23px;
-  line-height: 1.3;
+  font-family: "Instrument Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 21px;
+  line-height: 1.35;
   margin: 0 0 12px;
-  font-weight: 400;
+  font-weight: 500;
+  letter-spacing: -.01em;
 }
 .blogitem .t a { color: var(--ink); }
 .blogitem p { color: var(--muted); }
@@ -468,6 +469,12 @@ a:focus-visible, .btn:focus-visible, .theme-toggle:focus-visible, .nav-links a:f
   grid-template-columns: minmax(0, 1fr) 340px;
   gap: 38px;
   align-items: start;
+}
+/* General rule: side-by-side text and media are vertically centered within the section */
+@media (min-width: 981px) {
+  .withmedia { align-items: center; }
+  /* Research intro placeholder keeps its approved alignment with the first line of the intro paragraph */
+  .research-sec .block.withmedia.intro { align-items: start; }
 }
 .withmedia > .txt { min-width: 0; }
 .withmedia > .txt > p:last-child { margin-bottom: 0; }
@@ -688,9 +695,4 @@ h3.sec { margin-top: 40px; }
 /* Research card: single photo placeholder on the right, top edge aligned with the first line of the intro paragraph */
 @media (min-width: 981px) {
   .research-sec .block.intro > figure.photo-placeholder { margin-top: calc(42px * 1.08 + 18px); }
-}
-
-/* Homepage Teaching & Mentoring: vertically center the placeholder beside the text on wide screens */
-@media (min-width: 1161px) {
-  .withmedia > figure.media.center-media { align-self: center; }
 }
