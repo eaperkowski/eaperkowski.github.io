@@ -689,3 +689,8 @@ h3.sec { margin-top: 40px; }
 @media (min-width: 981px) {
   .research-sec .block.intro > figure.photo-placeholder { margin-top: calc(42px * 1.08 + 18px); }
 }
+
+/* Homepage Teaching & Mentoring: vertically center the placeholder beside the text on wide screens */
+@media (min-width: 1161px) {
+  .withmedia > figure.media.center-media { align-self: center; }
+}
