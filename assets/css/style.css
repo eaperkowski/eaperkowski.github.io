@@ -701,3 +701,157 @@ h3.sec { margin-top: 40px; }
 @media (min-width: 981px) {
   .research-sec .block.intro > figure.photo-placeholder { margin-top: calc(42px * 1.08 + 18px); }
 }
+
+/* Homepage My Research: numbered questions styled like the Research page theme numbers (01, 02, 03) */
+.card .qlist { list-style: none; margin: -2px 0 0; padding: 0; }
+.card .qlist li {
+  display: grid;
+  grid-template-columns: 2.1em minmax(0, 1fr);
+  align-items: baseline;
+  margin: 0 0 10px;
+  color: var(--ink-soft);
+}
+.card .qlist li:last-child { margin-bottom: 0; }
+.card .qlist .num { color: var(--accent); font-weight: 600; font-size: 15px; letter-spacing: .06em; }
+
+
+/* Homepage My Research (revised): heading spans the card; text + questions beside two figures;
+   closing paragraph and link span the full card width below the two-column grid. */
+.research-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 38px;
+  align-items: stretch;
+}
+.research-grid > .txt { min-width: 0; }
+.research-grid > .txt > p:first-child { margin-top: 0; }
+.research-grid > .stack { justify-content: space-between; }
+.research-home .research-close { margin-top: 26px; }
+.research-home .research-close p { margin-bottom: 0; }
+.research-home .research-close .research-more { margin-top: 16px; }
+
+/* Nutrient acquisition schematic: cropped to the illustration, fills its rounded frame edge to edge */
+.media.fig.bleed .ph { aspect-ratio: 1224 / 822; padding: 0; }
+.media.fig.bleed .ph img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 980px) {
+  .research-grid { grid-template-columns: 1fr; gap: 22px; }
+  .research-grid > .stack { justify-content: flex-start; }
+}
+
+/* ---- Mobile sidebar (<= 980px): compact horizontal profile strip with a collapsible
+   "Links" / "Contact & links" dropdown; the expanded links are rounded glass pills.
+   Desktop (>= 981px) is unchanged: the wrappers below are display: contents there. ---- */
+@media (min-width: 981px) {
+  .sidebar .m-head, .sidebar .m-id, .sidebar details.m-toggle { display: contents; }
+  .sidebar details.m-toggle > summary { display: none; }
+  .sidebar .aff .aff-sep { display: none; }
+}
+
+@media (max-width: 980px) {
+  .sidebar.m-strip { padding: 18px 20px; text-align: left; }
+  .sidebar.m-strip .m-head { display: flex; align-items: center; gap: 16px; }
+  .sidebar.m-strip .portrait { width: 76px; height: 76px; margin: 0; padding: 3px; flex: 0 0 76px; }
+  .sidebar.m-strip .m-id { min-width: 0; }
+  .sidebar.m-strip h1 { font-size: 18px; line-height: 1.2; margin: 0 0 3px; text-align: left; }
+  .sidebar.m-strip .tag { font-size: 13.5px; line-height: 1.4; text-align: left; }
+  .sidebar.m-strip .aff { margin-top: 3px; font-size: 13px; line-height: 1.4; text-align: left; }
+  .sidebar.m-strip .aff br { display: none; }
+
+  /* homepage: show the links dropdown between the profile header and About me */
+  .sidebar.about-panel .id-col { display: flex; flex-direction: column; }
+  .sidebar.about-panel .m-head { order: 0; }
+  .sidebar.about-panel .m-toggle { order: 1; }
+  .sidebar.about-panel .about-copy { order: 2; }
+  .sidebar.m-strip .about-copy { margin-top: 16px !important; padding-top: 16px !important; }
+  .sidebar.m-strip .about-copy h2 { font-size: 26px; margin-bottom: 10px; }
+
+  .sidebar.m-strip .m-toggle { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); }
+  .sidebar.m-strip .m-toggle > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--link);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .sidebar.m-strip .m-toggle > summary::-webkit-details-marker { display: none; }
+  .sidebar.m-strip .m-toggle > summary::marker { content: ""; }
+  .sidebar.m-strip .m-toggle > summary .chev {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 13px;
+    transition: transform .2s ease;
+  }
+  .sidebar.m-strip .m-toggle[open] > summary .chev { transform: rotate(180deg); }
+
+  /* expanded links: Option B glass pill bubbles (also overrides the homepage scroll-reveal) */
+  html .sidebar.m-strip .m-toggle .profile,
+  html.about-js .about-panel.m-strip .m-toggle .profile {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    height: auto !important;
+    margin: 12px 0 0 !important;
+    padding: 0 !important;
+    border-top: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    overflow: visible !important;
+  }
+  html .sidebar.m-strip .m-toggle .profile li,
+  html.about-js .about-panel.m-strip .m-toggle .profile li { opacity: 1 !important; transform: none !important; }
+  .sidebar.m-strip .m-toggle .profile li a {
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 13px;
+    line-height: 1.3;
+    background: var(--pill-bg);
+    border: 1px solid var(--glass-border);
+  }
+  .sidebar.m-strip .m-toggle .profile .ico { width: 14px; height: 14px; flex-basis: 14px; }
+
+  /* inner pages: slimmer strip */
+  .sidebar.m-strip.m-inner { padding: 12px 16px; border-radius: 26px; }
+  .sidebar.m-strip.m-inner .portrait { width: 48px; height: 48px; flex-basis: 48px; }
+  .sidebar.m-strip.m-inner .m-head { gap: 13px; }
+  .sidebar.m-strip.m-inner h1 { font-size: 16.5px; }
+  .sidebar.m-strip.m-inner .tag, .sidebar.m-strip.m-inner .aff { font-size: 12.5px; }
+  .sidebar.m-strip.m-inner .m-toggle { margin-top: 10px; padding-top: 9px; }
+}
+
+@media (max-width: 980px) and (prefers-reduced-motion: reduce) {
+  .sidebar.m-strip .m-toggle > summary .chev { transition: none; }
+}
+
+/* Research Themes: anchor targets for the homepage questions. The sticky nav overlays the top on
+   desktop; on mobile the nav is not sticky, so only a small offset is needed. */
+.themes-sec .theme[id] { scroll-margin-top: calc(var(--sticky-top) + 8px); }
+@media (max-width: 980px) {
+  .themes-sec .theme[id] { scroll-margin-top: 16px; }
+}
+
+/* Homepage questions link to the matching Research Theme */
+.card .qlist a.qlink {
+  display: contents;
+  color: inherit;
+  border-radius: 6px;
+  transition: color .18s ease;
+}
+.card .qlist a.qlink > span:last-child {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color .18s ease;
+}
+.card .qlist a.qlink:hover { color: var(--ink); }
+.card .qlist a.qlink:hover > span:last-child { text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); }
+.card .qlist a.qlink:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
