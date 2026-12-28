@@ -699,7 +699,7 @@ h3.sec { margin-top: 40px; }
 
 /* Research card: single photo placeholder on the right, top edge aligned with the first line of the intro paragraph */
 @media (min-width: 981px) {
-  .research-sec .block.intro > figure.photo-placeholder { margin-top: calc(42px * 1.08 + 18px); }
+  .research-sec .block.intro > figure.media { margin-top: calc(42px * 1.08 + 18px); }
 }
 
 /* Homepage My Research: numbered questions styled like the Research page theme numbers (01, 02, 03) */
