@@ -1,5 +1,4 @@
-<aside class="sidebar glass m-strip{% if page.nav == 'home' %} about-panel{% else %} m-inner{% endif %}">
-  {% if page.nav == 'home' %}<div class="id-col">{% endif %}
+<aside class="sidebar glass m-strip m-inner">
   <div class="m-head">
   <div class="portrait">
     <img src="{{ '/images/profile_field.jpg' | relative_url }}" alt="Portrait of Evan A. Perkowski" width="200" height="200">
@@ -10,14 +9,8 @@
   <p class="aff">Texas Tech University<span class="aff-sep">, </span><br>Lubbock, TX</p>
   </div>
   </div>
-  {% if page.nav == 'home' %}
-  <div class="about-copy" id="about">
-    <h2>About me</h2>
-    <p class="lede">I am a Postdoctoral Research Associate in the Department of Biological Sciences at Texas Tech University, where I also serve as Instructor of Record for a large-enrollment non-majors plant biology course and an upper-level terrestrial ecosystem ecology course. I am a plant ecophysiologist whose research asks how microbial symbioses determine plant physiological responses to global change. My work quantifies how carbon-for-nutrient exchange between plants and their microbial partners varies with climatic demand and soil nutrient supply, how this exchange scales from symbiosis to leaf photosynthesis to growth, and how disruption of these partnerships alters plant performance in a changing world.</p>
-  </div>
-  {% endif %}
   <details class="m-toggle" open>
-    <summary>{% if page.nav == 'home' %}Links{% else %}Contact &amp; links{% endif %} <span class="chev" aria-hidden="true">&#9662;</span></summary>
+    <summary>Contact &amp; links <span class="chev" aria-hidden="true">&#9662;</span></summary>
     <ul class="profile">
       <li><a href="mailto:evan.a.perkowski@ttu.edu"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg><span>Email</span></a></li>
       <li><a href="https://scholar.google.com/citations?user=brocRHQAAAAJ&amp;hl=en"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg><span>Google Scholar</span></a></li>
@@ -28,7 +21,6 @@
       <li><a href="https://twitter.com/EvanPerkowski"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span>X</span></a></li>
     </ul>
   </details>
-  {% if page.nav == 'home' %}</div>{% endif %}
 </aside>
 <script>
 /* Mobile sidebar (<= 980px): the profile links sit in a collapsible <details>. It stays open on

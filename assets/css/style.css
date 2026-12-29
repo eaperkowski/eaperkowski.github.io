@@ -855,3 +855,17 @@ h3.sec { margin-top: 40px; }
 .card .qlist a.qlink:hover { color: var(--ink); }
 .card .qlist a.qlink:hover > span:last-child { text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); }
 .card .qlist a.qlink:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Static homepage sidebar (restored): on narrower desktop viewports (981-1160px), stack the
+   homepage section media below the text so the text column beside the 312px sidebar stays
+   readable. Carried over from the former about-scroll.css rule. */
+@media (min-width: 981px) and (max-width: 1160px) {
+  .home-frame .withmedia {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .home-frame .withmedia > .stack,
+  .home-frame .withmedia > figure.media {
+    max-width: 340px;
+  }
+}
