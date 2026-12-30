@@ -544,8 +544,8 @@ a:focus-visible, .btn:focus-visible, .theme-toggle:focus-visible, .nav-links a:f
 }
 .media figcaption {
   margin-top: 10px;
-  font-size: 13.5px;
-  line-height: 1.45;
+  font-size: 13px;
+  line-height: 1.4;
   color: var(--muted);
   padding: 0 4px;
 }
