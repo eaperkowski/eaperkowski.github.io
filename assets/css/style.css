@@ -1462,6 +1462,24 @@ html:root body .media .ph {
 }
 .selected-pubs .cite .links { justify-content: center; }
 .selected-pubs .more-line { text-align: center; margin-top: 20px; }
+html:root .card.selected-pubs .selected-pub-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance;
+}
+html:root .card.selected-pubs p.selected-pubs-legend {
+  margin: 16px 0 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
 
 /* Click-to-enlarge figures on the homepage and Research page */
 img.zoomable { cursor: zoom-in; }
