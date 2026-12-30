@@ -3,29 +3,15 @@ layout: default
 title: Blog
 nav: blog
 permalink: /blog/
-description: "Publication summaries and writing by Evan A. Perkowski."
+description: "Writing by Evan A. Perkowski, including the 2026 Functional Ecologists post on garlic mustard and native plant photosynthesis."
 ---
 <h2>Blog</h2>
 
-<h3 class="blog-group">Writing</h3>
 <article class="feature">
   <p class="when">2026</p>
   <h3>Sabotage in the understory: garlic mustard&rsquo;s late-season havoc on native plant photosynthesis</h3>
   <p>Written for <i>Functional Ecologists</i>, the official blog of <i>Functional Ecology</i>. The post describes field work at an 18-year garlic mustard removal experiment near Pittsburgh, Pennsylvania, and how the invader&rsquo;s effects on native plant photosynthesis intensify as the growing season progresses.</p>
   <p><a class="inline" href="https://functionalecologists.com/2026/08/13/evan-perkowski-sabotage-in-the-understory-garlic-mustards-late-season-havoc-on-native-plant-photosynthesis/">Read the article on Functional Ecologists &rarr;</a></p>
 </article>
-
-<h3 class="blog-group">Publication Summaries</h3>
-<p class="blog-intro">Short summaries of my peer-reviewed papers, written for a general scientific audience.</p>
-<ol class="summary-list">
-{% assign posts = site.posts | sort: 'date' | reverse %}
-{% for post in posts %}
-  <li>
-    <p class="summary-meta"><i>{{ post.journal }}</i> &middot; {{ post.year }}</p>
-    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-    <p class="summary-teaser">{{ post.teaser }}</p>
-  </li>
-{% endfor %}
-</ol>
 
 <div class="pages"><a href="{{ '/research/' | relative_url }}">Research &rarr;</a><a href="{{ '/publications/' | relative_url }}">Publications &rarr;</a></div>
