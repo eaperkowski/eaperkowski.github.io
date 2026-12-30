@@ -925,33 +925,46 @@ h3.sec { margin-top: 40px; }
   .nav-links a { padding: 8px 3px; font-size: 12px; }
 }
 
-/* Homepage Teaching & Mentoring: the lecture photo and caption sit beside the first paragraph;
-   the mentoring paragraph clears the figure and spans the section. */
+/* Homepage Teaching & Mentoring: the first paragraph and the lecture photo sit in two columns;
+   the mentoring paragraph spans the full section below both. */
 .home-frame .card.withmedia.teaching-home {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 0 38px;
+  align-items: start;
 }
 .home-frame .teaching-home > h2 {
+  grid-column: 1 / -1;
+  grid-row: 1;
   width: 100%;
 }
 .home-frame .card.teaching-home > p.teaching-intro {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.home-frame .withmedia.teaching-home > figure.media {
+  grid-column: 2;
+  grid-row: 2;
+  float: none;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
   margin: 0;
   padding: 0;
 }
 .home-frame .card.teaching-home > p.teaching-mentoring {
-  clear: both;
+  grid-column: 1 / -1;
+  grid-row: 3;
   margin: 24px 0 0;
   padding: 0;
   width: 100%;
 }
 .home-frame .card.teaching-home > p.more-line {
-  clear: both;
-}
-.home-frame .withmedia.teaching-home > figure.media {
-  box-sizing: border-box;
-  width: 360px;
-  max-width: 100%;
-  margin: 0;
-  padding: 0;
+  grid-column: 1 / -1;
+  grid-row: 4;
 }
 .home-frame .teaching-home > figure.media figcaption {
   display: block;
@@ -959,16 +972,11 @@ h3.sec { margin-top: 40px; }
   margin-top: 10px;
   margin-bottom: 0;
 }
-@media (min-width: 1280px) {
-  .home-frame .withmedia.teaching-home > figure.media {
-    float: right;
-    margin: 0 0 12px 28px;
-  }
-}
 @media (max-width: 1279px) {
   .home-frame .card.withmedia.teaching-home {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     gap: 0;
   }
   .home-frame .teaching-home > h2 { order: 1; }
