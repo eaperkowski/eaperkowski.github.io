@@ -1,5 +1,7 @@
 # GitHub Pages builds this site with Jekyll from the master branch.
-# No extra plugins are required.
+# jekyll-sitemap is supported by GitHub Pages and writes /sitemap.xml.
+plugins:
+  - jekyll-sitemap
 
 title: "Evan A. Perkowski, Ph.D."
 description: "Plant ecophysiologist and terrestrial ecosystem ecologist at Texas Tech University."

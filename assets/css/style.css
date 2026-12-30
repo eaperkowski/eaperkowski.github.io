@@ -1413,26 +1413,26 @@ html:root footer { color: var(--muted); }
 
 
 
-/* Two-tone desktop layout: a flat, full-height band matching the sidebar
-   column, with equal space on either side of the sidebar content. */
+/* Two-tone desktop layout: a flat band matching the sidebar column, with equal
+   space on either side of the sidebar content. The band is drawn on .wrap, which
+   spans the full document, so the stripe runs the entire length of every page. */
 @media (min-width: 981px) {
-html:root .bg::before {
+html:root .wrap::before {
     content: "";
     position: absolute;
-    inset: 0 auto 0 40px;
+    top: 0;
+    bottom: 0;
+    left: 40px;
     width: 312px;
     background: var(--side-bg);
     border-radius: 0;
-  }
-}
-@media (min-width: 1280px) {
-html:root .bg::before {
-    left: calc((100% - 1280px) / 2 + 40px);
+    z-index: -1;
+    pointer-events: none;
   }
 }
 /* On smaller screens the sidebar becomes a horizontal panel above the content. */
 @media (max-width: 980px) {
-html:root .bg::before { display: none; }
+html:root .wrap::before { display: none; }
 html:root .sidebar.glass {
     background: var(--side-bg);
     border-color: var(--side-border);
@@ -1446,3 +1446,77 @@ html:root body .portrait,
 html:root body .media .ph {
   box-shadow: none;
 }
+
+
+/* Homepage Selected Publications */
+.selected-pubs { text-align: center; }
+.selected-pubs h2.sm { text-align: center; }
+.selected-pubs .pubs li {
+  display: block;
+  padding: 18px 0;
+}
+.selected-pubs .pubs .cite {
+  max-width: 62ch;
+  margin: 0 auto;
+  text-align: center;
+}
+.selected-pubs .cite .links { justify-content: center; }
+.selected-pubs .more-line { text-align: center; margin-top: 20px; }
+
+/* Click-to-enlarge figures on the homepage and Research page */
+img.zoomable { cursor: zoom-in; }
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: rgba(14, 22, 16, .95);
+  cursor: zoom-out;
+}
+.lightbox[hidden] { display: none; }
+.lightbox figure {
+  margin: 0;
+  max-width: min(1100px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: default;
+}
+.lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 150px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 6px;
+}
+.lightbox figcaption {
+  margin-top: 14px;
+  max-width: 72ch;
+  color: #f7f3e8;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+.lightbox figcaption a { color: #f7f3e8; text-decoration: underline; text-underline-offset: 3px; }
+.lightbox .lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 243, 232, .55);
+  background: transparent;
+  color: #f7f3e8;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.lightbox .lightbox-close:focus-visible { outline: 2px solid #f7f3e8; outline-offset: 2px; }
