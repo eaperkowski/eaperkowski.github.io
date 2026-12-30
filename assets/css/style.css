@@ -964,7 +964,7 @@ h3.sec { margin-top: 40px; }
 }
 .home-frame .card.teaching-home > p.more-line {
   grid-column: 1 / -1;
-  grid-row: 4;
+  grid-row: 5;
 }
 .home-frame .teaching-home > figure.media figcaption {
   display: block;
@@ -995,10 +995,81 @@ h3.sec { margin-top: 40px; }
   }
   .home-frame .card.teaching-home > p.teaching-mentoring { order: 4; }
   .home-frame .card.teaching-home > p.more-line {
-    order: 5;
+    order: 6;
     align-self: stretch;
     width: 100%;
     margin: 14px 0 0;
     text-align: left;
+  }
+}
+
+/* Homepage Teaching & Mentoring: anonymous student feedback */
+.home-frame .card.teaching-home > .teaching-feedback {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  width: 100%;
+  min-width: 0;
+  margin: 28px 0 10px;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+.home-frame .card.teaching-home .teaching-feedback p.teaching-feedback-label {
+  margin: 0 0 16px;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+.home-frame .teaching-home .teaching-quotes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+}
+.home-frame .teaching-home figure.teaching-quote {
+  float: none;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+.home-frame .teaching-home .teaching-quote blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.home-frame .card.teaching-home .teaching-quote blockquote p {
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-align: center;
+}
+.home-frame .teaching-home .teaching-quote figcaption {
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+@media (max-width: 1279px) {
+  .home-frame .card.teaching-home > .teaching-feedback {
+    order: 5;
+    align-self: stretch;
+  }
+  .home-frame .teaching-home .teaching-quotes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 }
