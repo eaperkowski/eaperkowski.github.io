@@ -856,10 +856,10 @@ h3.sec { margin-top: 40px; }
 .card .qlist a.qlink:hover > span:last-child { text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); }
 .card .qlist a.qlink:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* Static homepage sidebar (restored): on narrower desktop viewports (981-1160px), stack the
+/* Static homepage sidebar (restored): on narrower desktop viewports (981-1279px), stack the
    homepage section media below the text so the text column beside the 312px sidebar stays
    readable. Carried over from the former about-scroll.css rule. */
-@media (min-width: 981px) and (max-width: 1160px) {
+@media (min-width: 981px) and (max-width: 1279px) {
   .home-frame .withmedia {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -871,11 +871,11 @@ h3.sec { margin-top: 40px; }
 }
 
 
-/* Mid-width desktops (981-1160px): the homepage My Research grid and the Research page
+/* Mid-width desktops (981-1279px): the homepage My Research grid and the Research page
    text-and-image rows keep their side-by-side columns, which leaves the text only about
-   80-260px wide beside the 312px sidebar. Stack the images below the text, centered, so the
-   text uses the full pane width. Above 1160px and at 1440px the layout is unchanged. */
-@media (min-width: 981px) and (max-width: 1160px) {
+   80-379px wide beside the 312px sidebar. Stack the images below the text, centered, so the
+   text uses the full pane width. From 1280px, including at 1440px, the side-by-side text is 380px wide and the layout is unchanged. */
+@media (min-width: 981px) and (max-width: 1279px) {
   .research-grid,
   .frame:not(.home-frame) .withmedia,
   .mrow {
