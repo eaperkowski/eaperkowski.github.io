@@ -869,3 +869,58 @@ h3.sec { margin-top: 40px; }
     max-width: 340px;
   }
 }
+
+
+/* Mid-width desktops (981-1160px): the homepage My Research grid and the Research page
+   text-and-image rows keep their side-by-side columns, which leaves the text only about
+   80-260px wide beside the 312px sidebar. Stack the images below the text, centered, so the
+   text uses the full pane width. Above 1160px and at 1440px the layout is unchanged. */
+@media (min-width: 981px) and (max-width: 1160px) {
+  .research-grid,
+  .frame:not(.home-frame) .withmedia,
+  .mrow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .research-grid > .stack { justify-content: flex-start; }
+  .research-grid > .stack,
+  .frame:not(.home-frame) .withmedia > .stack,
+  .frame:not(.home-frame) .withmedia > figure.media,
+  .mrow > figure.media,
+  .home-frame .withmedia > .stack,
+  .home-frame .withmedia > figure.media {
+    width: 100%;
+    max-width: 340px;
+    justify-self: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  /* Research intro figure: drop the desktop offset that aligns it with the first text line */
+  .research-sec .block.intro > figure.media { margin-top: 0; }
+}
+
+/* Phones: keep the header to two rows (name and theme toggle, then all six links on one line)
+   instead of three, so the page content starts higher. */
+@media (max-width: 560px) {
+  nav.top {
+    padding: 8px 8px;
+    gap: 6px 10px;
+    border-radius: 24px;
+    margin-bottom: 14px;
+  }
+  .nav-links {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 1px;
+    width: 100%;
+  }
+  .nav-links a {
+    padding: 8px 5px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 374px) {
+  nav.top { padding: 8px 6px; }
+  .nav-links a { padding: 8px 3px; font-size: 12px; }
+}
