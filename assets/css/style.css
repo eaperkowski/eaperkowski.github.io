@@ -944,6 +944,7 @@ h3.sec { margin-top: 40px; }
   height: 100%;
   object-fit: contain;
   object-position: center;
+}
 
 /* Homepage Teaching & Mentoring: the first paragraph and the lecture photo sit in two columns;
    the mentoring paragraph spans the full section below both. */
@@ -1092,4 +1093,356 @@ h3.sec { margin-top: 40px; }
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
+}
+
+
+/* Canopy theme: flat cream page, cream cards, deep green headings and links,
+   and a dark green band behind the sidebar. */
+:root {
+  color-scheme: light;
+  --bg: #f7f3e8;
+  --ink: #222720;
+  --ink-soft: #2c3129;
+  --muted: #53594c;
+  --faint: #53594c;
+  --heading: #235233;
+  --accent: #235233;
+  --accent-2: #3c7138;
+  --number: #3c7138;
+  --highlight: #3c7138;
+  --link: #235233;
+  --link-hover: #123a22;
+  --link-line: #235233;
+  --glass-fill: #fffefa;
+  --nav-fill: #fffefa;
+  --glass-border: #dfdbcb;
+  --rule: #e7e3d5;
+  --nav-current-bg: #1e3a28;
+  --nav-current-ink: #f8f3e6;
+  --nav-link: #235233;
+  --hover-bg: #e9eee0;
+  --pill-bg: #f7f5ec;
+  --pill-border: #dfdbcb;
+  --pill-ink: #235233;
+  --btn-bg: #1e3a28;
+  --btn-ink: #f8f3e6;
+  --btn-hover: #2f5639;
+  --focus: #235233;
+  --ico: #d9e8b8;
+  --portrait-ring: #1e3a28;
+  --portrait-border: #48634e;
+  --side-bg: #1e3a28;
+  --side-ink: #f8f3e6;
+  --side-secondary: #d8dfcc;
+  --side-label: #d9e8b8;
+  --side-rule: #48634e;
+  --side-hover: #2d4d36;
+  --side-border: #1e3a28;
+  --side-link: #f8f3e6;
+  --figure-bg: #ffffff;
+  --glass-shadow: none;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1712;
+  --ink: #efeee4;
+  --ink-soft: #e2e5d9;
+  --muted: #b3c0ad;
+  --faint: #b3c0ad;
+  --heading: #e5eed9;
+  --accent: #b8d99c;
+  --accent-2: #b8d99c;
+  --number: #b8d99c;
+  --highlight: #b8d99c;
+  --link: #b8d99c;
+  --link-hover: #dcedc8;
+  --link-line: #b8d99c;
+  --glass-fill: #18231b;
+  --nav-fill: #18231b;
+  --glass-border: #303f32;
+  --rule: #2d3c2f;
+  --nav-current-bg: #b8d99c;
+  --nav-current-ink: #122414;
+  --nav-link: #b8d99c;
+  --hover-bg: #243629;
+  --pill-bg: #1c291e;
+  --pill-border: #303f32;
+  --pill-ink: #b8d99c;
+  --btn-bg: #b8d99c;
+  --btn-ink: #122414;
+  --btn-hover: #cfe8b7;
+  --focus: #b8d99c;
+  --ico: #d2e5b3;
+  --portrait-ring: #1b3223;
+  --portrait-border: #425e47;
+  --side-bg: #1b3223;
+  --side-ink: #f8f3e6;
+  --side-secondary: #d3ddc9;
+  --side-label: #d2e5b3;
+  --side-rule: #425e47;
+  --side-hover: #2a4632;
+  --side-border: #1b3223;
+  --side-link: #f8f3e6;
+  --figure-bg: #fbf8f2;
+  --glass-shadow: none;
+}
+html:root,
+html:root body,
+html:root .bg {
+  background-color: var(--bg);
+  background-image: none;
+}
+html:root .orb { display: none; }
+html:root body { color: var(--ink); }
+html:root ::selection { background: var(--nav-current-bg); color: var(--nav-current-ink); }
+html:root .skip:focus { background: var(--glass-fill); color: var(--ink); border-color: var(--glass-border); }
+html:root *,
+html:root *::before,
+html:root *::after {
+  box-shadow: none;
+  text-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:root .glass,
+html:root nav.top {
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+}
+html:root nav.top { background: var(--nav-fill); }
+html:root h1,
+html:root h2,
+html:root h3,
+html:root h4,
+html:root .card h2,
+html:root .card h3,
+html:root .card h4 { color: var(--heading); }
+html:root .card p,
+html:root .publications p { color: var(--ink-soft); }
+html:root .card .qlist li,
+html:root .cv .what,
+html:root .courses .what,
+html:root .pubs .cite,
+html:root .methods .m p,
+html:root .mrow .m p {
+  color: var(--ink-soft);
+}
+html:root .question p,
+html:root .cv .what b,
+html:root .courses .what b,
+html:root .pubs .cite b,
+html:root .metric .val { color: var(--ink); }
+
+/* Main content links */
+html:root main a:not(.pill):not(.btn):not(.metric):not(.qlink):not(.pages a),
+html:root .card a.inline,
+html:root .related a,
+html:root footer a { color: var(--link); }
+html:root main a:not(.pill):not(.btn):not(.metric):not(.qlink):not(.pages a):hover,
+html:root .card a.inline:hover,
+html:root .related a:hover,
+html:root footer a:hover {
+  color: var(--link-hover);
+  border-color: var(--link-hover);
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 3px;
+}
+html:root .inline,
+html:root .related a { border-bottom-color: var(--link-line); }
+html:root .card .qlist a.qlink:hover { color: var(--link); }
+html:root .card .qlist a.qlink:hover > span:last-child {
+  color: var(--link);
+  text-decoration-color: var(--link);
+}
+html:root .card .qlist a.qlink:focus-visible { outline-color: var(--focus); }
+
+/* Numbered research questions and other small accents */
+html:root .card .qlist .num,
+html:root .theme .num,
+html:root .question .label,
+html:root .blogitem .when,
+html:root .cv .when,
+html:root .courses .when,
+html:root .feature .when,
+html:root .metric .lbl,
+html:root .cite .tag,
+html:root .note + .tag,
+html:root .code-placeholder .code-mark,
+html:root .placeholder b {
+  color: var(--number);
+}
+html:root .question { border-left-color: var(--highlight); }
+html:root .stats div { border-top-color: var(--highlight); }
+
+/* Navigation */
+html:root .brand { color: var(--heading); }
+html:root .brand small { color: var(--muted); }
+html:root .nav-links a { color: var(--nav-link); }
+html:root .nav-links a:hover {
+  color: var(--link-hover);
+  background: var(--hover-bg);
+}
+html:root .nav-links a.current,
+html:root .nav-links a.current:hover {
+  background: var(--nav-current-bg);
+  color: var(--nav-current-ink);
+}
+
+/* Sidebar: palette variables are redefined here for the Canopy scheme. */
+html:root .sidebar.glass {
+  background: var(--side-bg);
+  border-color: var(--side-border);
+  color: var(--side-ink);
+}
+html:root .sidebar h1 { color: var(--side-ink); }
+html:root .sidebar .tag,
+html:root .sidebar p.tag { color: var(--side-label); }
+html:root .sidebar .aff,
+html:root .sidebar p.aff { color: var(--side-secondary); }
+html:root .portrait {
+  background: var(--side-bg);
+  border-color: var(--side-rule);
+}
+html:root .profile { border-top-color: var(--side-rule); }
+html:root .sidebar .profile li a { color: var(--side-link); }
+html:root .sidebar .profile .ico { fill: var(--side-label); }
+html:root .sidebar .profile li a:hover {
+  color: var(--side-ink);
+  background: var(--side-hover);
+}
+html:root .sidebar :focus-visible { outline-color: var(--side-label); }
+
+@media (max-width: 980px) {
+html:root .sidebar.m-strip .m-toggle { border-top-color: var(--side-rule); }
+html:root .sidebar.m-strip .m-toggle > summary { color: var(--side-label); }
+html:root .sidebar.m-strip .m-toggle > summary:hover { color: var(--side-ink); }
+html:root .sidebar.m-strip .m-toggle .profile li a {
+    background: transparent;
+    border-color: var(--side-rule);
+    color: var(--side-link);
+  }
+html:root .sidebar.m-strip .m-toggle .profile li a:hover {
+    background: var(--side-hover);
+    border-color: var(--side-label);
+    color: var(--side-ink);
+  }
+}
+
+/* Buttons and toggles */
+html:root .pages a,
+html:root .jump a,
+html:root .pill {
+  color: var(--pill-ink);
+  background: var(--pill-bg);
+  border-color: var(--pill-border);
+}
+html:root main .pages a:hover,
+html:root .pages a:hover,
+html:root main .jump a:hover,
+html:root .jump a:hover,
+html:root main .pill:hover,
+html:root .pill:hover {
+  color: var(--link-hover);
+  background: var(--hover-bg);
+  border-color: var(--link-hover);
+}
+html:root .theme-toggle {
+  background: var(--pill-bg);
+  border-color: var(--pill-border);
+  color: var(--heading);
+}
+html:root .theme-toggle:hover {
+  background: var(--hover-bg);
+  border-color: var(--link-hover);
+  color: var(--link-hover);
+}
+html:root main .btn,
+html:root .btn {
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  border-color: var(--btn-bg);
+}
+html:root main .btn:hover,
+html:root .btn:hover {
+  background: var(--btn-hover);
+  color: var(--btn-ink);
+  border-color: var(--btn-hover);
+  text-decoration: none;
+}
+html:root main .metric { color: var(--ink); }
+html:root main .metric:hover { border-color: var(--accent); text-decoration: none; }
+html:root :focus-visible { outline-color: var(--focus); }
+
+/* Captions, secondary text, rules and footer */
+html:root .media figcaption,
+html:root .card figcaption,
+html:root .card figcaption *,
+html:root .card .metrics-note,
+html:root .blogitem p,
+html:root .pubs .n,
+html:root .cv .what .sub,
+html:root .courses .what .sub,
+html:root .note,
+html:root .key,
+html:root .related,
+html:root .metrics,
+html:root .stats .lbl,
+html:root .btnrow .upd { color: var(--muted); }
+html:root .card figcaption a { color: var(--link); }
+html:root .card figcaption a:hover { color: var(--link-hover); }
+html:root hr { border-color: var(--rule); }
+html:root .media .ph {
+  border-color: var(--glass-border);
+  background: var(--pill-bg);
+}
+html:root .media.figure .ph,
+html:root .media.fig .ph,
+html:root .research-home .research-grid > .stack > .media.fig.bleed .ph {
+  background: var(--figure-bg);
+  border-color: var(--glass-border);
+}
+html:root .media.grid .ph { background: var(--pill-bg); }
+html:root .placeholder {
+  border-color: var(--glass-border);
+  background: var(--pill-bg);
+  color: var(--muted);
+}
+html:root footer { color: var(--muted); }
+
+
+
+/* Two-tone desktop layout: a flat, full-height band matching the sidebar
+   column, with equal space on either side of the sidebar content. */
+@media (min-width: 981px) {
+html:root .bg::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 40px;
+    width: 312px;
+    background: var(--side-bg);
+    border-radius: 0;
+  }
+}
+@media (min-width: 1280px) {
+html:root .bg::before {
+    left: calc((100% - 1280px) / 2 + 40px);
+  }
+}
+/* On smaller screens the sidebar becomes a horizontal panel above the content. */
+@media (max-width: 980px) {
+html:root .bg::before { display: none; }
+html:root .sidebar.glass {
+    background: var(--side-bg);
+    border-color: var(--side-border);
+  }
+}
+html:root .sidebar .profile .ico { fill: var(--side-ink); }
+
+html:root body .nav-links a.current,
+html:root:root body .portrait,
+html:root body .portrait,
+html:root body .media .ph {
+  box-shadow: none;
 }
