@@ -924,3 +924,152 @@ h3.sec { margin-top: 40px; }
   nav.top { padding: 8px 6px; }
   .nav-links a { padding: 8px 3px; font-size: 12px; }
 }
+
+/* Homepage Teaching & Mentoring: the first paragraph and the lecture photo sit in two columns;
+   the mentoring paragraph spans the full section below both. */
+.home-frame .card.withmedia.teaching-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 0 38px;
+  align-items: start;
+}
+.home-frame .teaching-home > h2 {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  width: 100%;
+}
+.home-frame .card.teaching-home > p.teaching-intro {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.home-frame .withmedia.teaching-home > figure.media {
+  grid-column: 2;
+  grid-row: 2;
+  float: none;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.home-frame .card.teaching-home > p.teaching-mentoring {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin: 24px 0 0;
+  padding: 0;
+  width: 100%;
+}
+.home-frame .card.teaching-home > p.more-line {
+  grid-column: 1 / -1;
+  grid-row: 5;
+}
+.home-frame .teaching-home > figure.media figcaption {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+@media (min-width: 1280px) {
+  .home-frame .withmedia.teaching-home > figure.media {
+    align-self: center;
+  }
+}
+@media (max-width: 1279px) {
+  .home-frame .card.withmedia.teaching-home {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .home-frame .teaching-home > h2 { order: 1; }
+  .home-frame .card.teaching-home > p.teaching-intro { order: 2; }
+  .home-frame .withmedia.teaching-home > figure.media {
+    order: 3;
+    float: none;
+    width: 100%;
+    max-width: 340px;
+    margin: 24px auto 0;
+  }
+  .home-frame .card.teaching-home > p.teaching-mentoring { order: 4; }
+  .home-frame .card.teaching-home > p.more-line {
+    order: 6;
+    align-self: stretch;
+    width: 100%;
+    margin: 14px 0 0;
+    text-align: left;
+  }
+}
+
+/* Homepage Teaching & Mentoring: anonymous student feedback */
+.home-frame .card.teaching-home > .teaching-feedback {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  width: 100%;
+  min-width: 0;
+  margin: 28px 0 10px;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+.home-frame .card.teaching-home .teaching-feedback p.teaching-feedback-label {
+  margin: 0 0 16px;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+.home-frame .teaching-home .teaching-quotes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+}
+.home-frame .teaching-home figure.teaching-quote {
+  float: none;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+.home-frame .teaching-home .teaching-quote blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.home-frame .card.teaching-home .teaching-quote blockquote p {
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-align: center;
+}
+.home-frame .teaching-home .teaching-quote figcaption {
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+@media (max-width: 1279px) {
+  .home-frame .card.teaching-home > .teaching-feedback {
+    order: 5;
+    align-self: stretch;
+  }
+  .home-frame .teaching-home .teaching-quotes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
