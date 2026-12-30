@@ -972,6 +972,11 @@ h3.sec { margin-top: 40px; }
   margin-top: 10px;
   margin-bottom: 0;
 }
+@media (min-width: 1280px) {
+  .home-frame .withmedia.teaching-home > figure.media {
+    align-self: center;
+  }
+}
 @media (max-width: 1279px) {
   .home-frame .card.withmedia.teaching-home {
     display: flex;
