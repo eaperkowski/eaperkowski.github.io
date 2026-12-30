@@ -1561,3 +1561,6 @@ img.zoomable { cursor: zoom-in; }
 .post-figure { max-width: 640px; margin: 30px auto 0; }
 .post-figure img { width: 100%; height: auto; }
 .post-back { margin-top: 30px; }
+
+/* Key finding sentence in My Research */
+.key-finding { font-weight: 600; color: #1e3a28; }
