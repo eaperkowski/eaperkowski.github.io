@@ -924,3 +924,68 @@ h3.sec { margin-top: 40px; }
   nav.top { padding: 8px 6px; }
   .nav-links a { padding: 8px 3px; font-size: 12px; }
 }
+
+/* Homepage Teaching & Mentoring: the lecture photo and caption sit beside the first paragraph;
+   the mentoring paragraph clears the figure and spans the section. */
+.home-frame .card.withmedia.teaching-home {
+  display: block;
+}
+.home-frame .teaching-home > h2 {
+  width: 100%;
+}
+.home-frame .card.teaching-home > p.teaching-intro {
+  margin: 0;
+  padding: 0;
+}
+.home-frame .card.teaching-home > p.teaching-mentoring {
+  clear: both;
+  margin: 24px 0 0;
+  padding: 0;
+  width: 100%;
+}
+.home-frame .card.teaching-home > p.more-line {
+  clear: both;
+}
+.home-frame .withmedia.teaching-home > figure.media {
+  box-sizing: border-box;
+  width: 360px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.home-frame .teaching-home > figure.media figcaption {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+@media (min-width: 1280px) {
+  .home-frame .withmedia.teaching-home > figure.media {
+    float: right;
+    margin: 0 0 12px 28px;
+  }
+}
+@media (max-width: 1279px) {
+  .home-frame .card.withmedia.teaching-home {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .home-frame .teaching-home > h2 { order: 1; }
+  .home-frame .card.teaching-home > p.teaching-intro { order: 2; }
+  .home-frame .withmedia.teaching-home > figure.media {
+    order: 3;
+    float: none;
+    width: 100%;
+    max-width: 340px;
+    margin: 24px auto 0;
+  }
+  .home-frame .card.teaching-home > p.teaching-mentoring { order: 4; }
+  .home-frame .card.teaching-home > p.more-line {
+    order: 5;
+    align-self: stretch;
+    width: 100%;
+    margin: 14px 0 0;
+    text-align: left;
+  }
+}
