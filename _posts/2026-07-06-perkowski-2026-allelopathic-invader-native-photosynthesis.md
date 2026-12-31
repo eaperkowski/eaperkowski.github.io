@@ -10,7 +10,7 @@ journal: "Functional Ecology"
 year: 2026
 teaser: "Many invasive plants release allelopathic compounds that disrupt the fungal symbioses of native species, but it has been unclear whether the resulting reductions in photosynthesis reflect lower photosynthetic capacity, or how these effects change through the growing season."
 pdf: "/files/papers/2026_perkowski_fe.pdf"
-figure: "/images/garlic_mustard.jpg"
+figure: "/images/garlic_mustard_evan.jpg"
 figure_caption: "Garlic mustard (<i>Alliaria petiolata</i>)"
 description: "Many invasive plants release allelopathic compounds that disrupt the fungal symbioses of native species, but it has been unclear whether the resulting reductions in photosynthesis reflect lower photosynthetic capacity, or how these effects change through the growing season."
 ---
