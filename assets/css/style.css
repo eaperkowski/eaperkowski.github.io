@@ -1879,3 +1879,30 @@ html:root .nav-links.has-glide a.current:hover { background: var(--nav-current-b
 .pubs li[id], section[id], .theme[id] { scroll-margin-top: 24px; }
 
 .post .post-back { margin-top: 28px !important; }
+
+/* Homepage My Research: distribute the two remaining figures along the text column. */
+@media (min-width: 1280px) {
+  .research-home .research-grid > .stack {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    justify-content: space-between;
+    height: auto;
+  }
+  .research-home .research-grid > .stack > figure {
+    flex-shrink: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 1279px) {
+  .research-home .research-grid > .stack {
+    display: flex;
+    flex-direction: column;
+    align-self: auto;
+    justify-content: flex-start;
+    height: auto;
+    gap: 20px;
+  }
+}

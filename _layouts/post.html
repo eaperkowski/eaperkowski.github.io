@@ -16,7 +16,7 @@ layout: default
   </div>
   {% if page.figure %}
   <figure class="media fig post-figure">
-    <div class="ph"><img data-full="{{ page.figure_full | default: page.figure | relative_url }}" src="{{ page.figure | relative_url }}" alt="{{ page.figure_alt | default: page.title | escape }}" loading="lazy" decoding="async"></div>
+    <div class="ph"><img data-full="{{ page.figure_full | default: page.figure | relative_url }}" src="{{ page.figure | relative_url }}" alt="{{ page.figure_alt | default: page.title | strip_html | escape }}" loading="lazy" decoding="async"></div>
     <figcaption>{{ page.figure_caption }}</figcaption>
   </figure>
   {% endif %}

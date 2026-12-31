@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% assign page_title = page.title | append: ' | ' | append: site.title %}{% if page.nav == 'home' %}{% assign page_title = site.title | append: ' | Plant Ecophysiologist' %}{% endif %}
+{% assign page_title = page.title | strip_html | append: ' | ' | append: site.title %}{% if page.nav == 'home' %}{% assign page_title = site.title | append: ' | Plant Ecophysiologist' %}{% endif %}
 {% assign og_img = page.og_image | default: '/images/og/home.jpg' %}
 {% assign og_alt = page.og_image_alt | default: page_title %}
 <title>{{ page_title }}</title>
@@ -50,7 +50,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": {{ page.title | jsonify }},
+  "headline": {{ page.title | strip_html | jsonify }},
   "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
   "author": {
     "@type": "Person",
@@ -58,7 +58,7 @@
     "url": {{ '/' | absolute_url | jsonify }}
   },
   "image": {{ og_img | absolute_url | jsonify }},
-  "description": {{ page.description | default: page.teaser | default: site.description | jsonify }},
+  "description": {{ page.description | default: page.teaser | default: site.description | strip_html | jsonify }},
   "url": {{ page.url | absolute_url | jsonify }}{% if page.doi %},
   "sameAs": {{ 'https://doi.org/' | append: page.doi | jsonify }},
   "citation": {{ page.citation | strip_html | jsonify }}{% endif %}
@@ -76,7 +76,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="{{ '/assets/css/style.css?v=21' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css?v=22' | relative_url }}">
 <script>
 (function () {
   try {
