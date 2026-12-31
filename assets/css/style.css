@@ -1618,3 +1618,26 @@ img.zoomable { cursor: zoom-in; }
   .home-frame .mentor-stats-grid li , .mentoring-sec .mentor-stats-grid li { border-left: 0; }
   .home-frame .mentor-stats-grid .ms-num , .mentoring-sec .mentor-stats-grid .ms-num { font-size: 34px; }
 }
+
+/* Square corners to match the rectangular sidebar band */
+.card, nav.top, .metric, .sidebar, .sidebar.m-strip.m-inner,
+.media .ph, .placeholder, .media.grid .ph img { border-radius: 0 !important; }
+
+/* Header band runs the full page width; links stay in place */
+@media (min-width: 981px) {
+  nav.top { box-shadow: 0 0 0 100vmax var(--nav-fill); clip-path: inset(0 -100vmax); }
+}
+@media (min-width: 981px) {
+  nav.top { border-color: transparent; }
+  nav.top::before, nav.top::after { content: ""; position: absolute; left: -100vmax; right: -100vmax; height: 1px; background: #1e3a28; pointer-events: none; }
+  nav.top::before { top: 0; }
+  nav.top::after { bottom: 0; }
+}
+.nav-links a, .nav-links a.current { border-radius: 0; box-shadow: none; }
+@media (min-width: 981px) {
+  nav.top { border-left: 0 !important; border-right: 0 !important; }
+}
+[data-theme="dark"] .key-finding, [data-theme="dark"] .card strong, [data-theme="dark"] .card b { color: #f2cf4a; }
+
+/* Keep the full-width header lines from adding a horizontal scrollbar */
+html, body { overflow-x: clip; }
