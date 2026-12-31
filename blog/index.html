@@ -4,6 +4,8 @@ title: Blog
 nav: blog
 permalink: /blog/
 description: "Publication summaries and writing by Evan A. Perkowski."
+og_image: "/images/og/blog.jpg"
+og_image_alt: "Publication summaries and writing by Evan A. Perkowski"
 ---
 <h2>Blog</h2>
 
@@ -20,10 +22,17 @@ description: "Publication summaries and writing by Evan A. Perkowski."
 <ol class="summary-list">
 {% assign posts = site.posts | sort: 'date' | reverse %}
 {% for post in posts %}
-  <li>
-    <p class="summary-meta"><i>{{ post.journal }}</i> &middot; {{ post.year }}</p>
-    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-    <p class="summary-teaser">{{ post.teaser }}</p>
+  <li class="summary-item{% if post.figure %} has-thumb{% endif %}">
+    {% if post.figure %}
+    <a class="summary-thumb" href="{{ post.url | relative_url }}" aria-hidden="true" tabindex="-1">
+      <img src="{{ post.figure | relative_url }}" alt="" loading="lazy" decoding="async">
+    </a>
+    {% endif %}
+    <div class="summary-body">
+      <p class="summary-meta"><i>{{ post.journal }}</i> &middot; {{ post.year }}</p>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      <p class="summary-teaser">{{ post.teaser }}</p>
+    </div>
   </li>
 {% endfor %}
 </ol>

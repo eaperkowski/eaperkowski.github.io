@@ -9,6 +9,12 @@ doi: "10.1093/jxb/erad195"
 journal: "Journal of Experimental Botany"
 year: 2023
 teaser: "Soil nitrogen, leaf nitrogen, and photosynthetic capacity tend to be positively related across large spatial scales, but some researchers propose that photosynthetic capacity is driven mainly by aboveground conditions."
-description: "Soil nitrogen, leaf nitrogen, and photosynthetic capacity tend to be positively related across large spatial scales, but some researchers propose that photosynthetic capacity is driven mainly by aboveground conditions."
+pdf: "/files/papers/2023_waring_jxb.pdf"
+figure: "/images/fig_waring2023_fig3.png"
+figure_alt: "Response of relative leaf nitrogen allocation to Rubisco, bioenergetics, and light harvesting across nitrogen fertilization and shade in cotton and soybean"
+figure_caption: "Figure from Waring et al. 2023, <i>Journal of Experimental Botany</i>."
+og_image: "/images/og/waring-2023-jxb.jpg"
+og_image_alt: "Summary card for Waring et al. 2023 in Journal of Experimental Botany"
+description: "Soil nitrogen fertilization increases leaf nitrogen in cotton and soybean but reduces the share of leaf nitrogen allocated to photosynthesis."
 ---
 Soil nitrogen, leaf nitrogen, and photosynthetic capacity tend to be positively related across large spatial scales, but some researchers propose that photosynthetic capacity is driven mainly by aboveground conditions. This study examined a non-nitrogen-fixing plant, cotton, and a nitrogen-fixing plant, soybean, grown under combinations of light and soil nitrogen availability. Soil nitrogen increased leaf nitrogen in both species, but the proportion of leaf nitrogen used for photosynthesis decreased under elevated soil nitrogen, because leaf nitrogen increased more than chlorophyll and leaf biochemical process rates. Cotton responded more strongly to soil nitrogen than soybean, probably because soybean invests heavily in root nodulation when soil nitrogen is low. Light availability consistently increased the relative allocation of leaf nitrogen to photosynthesis. The results suggest that plants allocated additional nitrogen to growth and non-photosynthetic leaf processes, rather than to photosynthesis, as soil nitrogen increased.

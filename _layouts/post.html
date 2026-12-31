@@ -9,15 +9,26 @@ layout: default
   {% if page.note %}<p class="post-note">{{ page.note }}</p>{% endif %}
   <div class="links post-links">
     <a class="pill" href="https://doi.org/{{ page.doi }}">DOI</a>
-    {% if page.pdf %}<a class="pill" href="{{ page.pdf | relative_url }}">PDF</a>{% endif %}
-    {% if page.pdf_external %}<a class="pill" href="{{ page.pdf_external }}">PDF</a>{% endif %}
+    {% if page.pdf %}<a class="pill" href="{{ page.pdf | relative_url }}" data-goatcounter-click="pdf-post-{{ page.slug }}">PDF</a>{% endif %}
+    {% if page.pdf_external %}<a class="pill" href="{{ page.pdf_external }}" data-goatcounter-click="pdf-post-{{ page.slug }}">PDF</a>{% endif %}
+    {% if page.data_zenodo %}<a class="pill" href="{{ page.data_zenodo }}">Data (Zenodo)</a>{% endif %}
+    {% if page.data_github %}<a class="pill" href="{{ page.data_github }}">Code (GitHub)</a>{% endif %}
   </div>
-  <div class="post-summary">{{ content }}</div>
   {% if page.figure %}
   <figure class="media fig post-figure">
-    <div class="ph"><img src="{{ page.figure | relative_url }}" alt="{{ page.figure_alt | default: page.title | escape }}" loading="lazy" decoding="async"></div>
+    <div class="ph"><img data-full="{{ page.figure_full | default: page.figure | relative_url }}" src="{{ page.figure | relative_url }}" alt="{{ page.figure_alt | default: page.title | escape }}" loading="lazy" decoding="async"></div>
     <figcaption>{{ page.figure_caption }}</figcaption>
   </figure>
+  {% endif %}
+  <div class="post-summary">{{ content }}</div>
+  {% if page.data_zenodo or page.data_github %}
+  <div class="post-data">
+    <p class="post-data-label">Open data &amp; code</p>
+    <div class="links post-links">
+      {% if page.data_zenodo %}<a class="pill" href="{{ page.data_zenodo }}">Zenodo archive</a>{% endif %}
+      {% if page.data_github %}<a class="pill" href="{{ page.data_github }}">GitHub repository</a>{% endif %}
+    </div>
+  </div>
   {% endif %}
   <p class="post-back"><a class="inline" href="{{ '/publications/' | relative_url }}">&larr; Back to Publications</a> &nbsp;&middot;&nbsp; <a class="inline" href="{{ '/blog/' | relative_url }}">All summaries</a></p>
 </article>

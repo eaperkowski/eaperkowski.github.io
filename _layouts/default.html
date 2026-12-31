@@ -34,6 +34,6 @@
   </div>
   <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/nav-glide.js' | relative_url }}" defer></script>
-  {% if page.nav == 'home' or page.nav == 'research' %}<script src="{{ '/assets/js/lightbox.js' | relative_url }}" defer></script>{% endif %}
+  {% if page.nav == 'home' or page.nav == 'research' or page.nav == 'blog' or page.nav == 'teaching' or page.layout == 'post' %}<script src="{{ '/assets/js/lightbox.js' | relative_url }}" defer></script>{% endif %}
 </body>
 </html>
