@@ -1641,3 +1641,22 @@ img.zoomable { cursor: zoom-in; }
 
 /* Keep the full-width header lines from adding a horizontal scrollbar */
 html, body { overflow-x: clip; }
+
+/* Header menu: square highlight gliding between links on hover */
+.nav-links.has-glide { position: relative; }
+.nav-links .nav-glide {
+  position: absolute; left: 0; top: 0; z-index: 0;
+  background: var(--hover-bg);
+  border-radius: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .28s cubic-bezier(.2,.7,.3,1), width .28s cubic-bezier(.2,.7,.3,1), height .28s cubic-bezier(.2,.7,.3,1), opacity .2s ease;
+}
+.nav-links .nav-glide.is-on { opacity: 1; }
+.nav-links .nav-glide.no-anim { transition: none; }
+.nav-links.has-glide a { position: relative; z-index: 1; }
+html:root .nav-links.has-glide a:hover { background: transparent; }
+html:root .nav-links.has-glide a.current,
+html:root .nav-links.has-glide a.current:hover { background: var(--nav-current-bg); }
+
+@media (prefers-reduced-motion: reduce) { .nav-links .nav-glide { transition: none; } }
