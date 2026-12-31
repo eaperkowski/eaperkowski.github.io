@@ -1697,43 +1697,6 @@ html:root .nav-links.has-glide a.current:hover { background: var(--nav-current-b
   .about-home .about-quicklinks { font-size: 14.5px; margin-top: 16px; padding-top: 12px; }
 }
 
-/* Item 8: Larger, centered science figures on homepage My Research */
-.research-home .research-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-}
-.research-home .research-grid > .txt {
-  max-width: 72ch;
-  margin: 0 auto;
-}
-.research-home .research-grid > .stack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 28px;
-  width: 100%;
-}
-.research-home .research-grid > .stack > figure.media {
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
-}
-.research-home .research-grid > .stack > figure.media .ph {
-  aspect-ratio: auto !important;
-  height: auto !important;
-}
-.research-home .research-grid > .stack > figure.media .ph img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-.research-home .research-grid > .stack > figure.media figcaption {
-  max-width: 66ch;
-  margin: 10px auto 0;
-  text-align: center;
-}
-
 /* Item 8: Larger, centered science figures on /research/, keeping field photos uniform and smaller */
 .research-sec .intro-stack {
   display: flex;
