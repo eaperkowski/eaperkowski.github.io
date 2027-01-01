@@ -344,13 +344,13 @@ footer { text-align: center; color: var(--faint); font-size: 13.5px; padding: 6p
 .theme { padding: 24px 0 6px; border-top: 1px solid var(--rule); }
 .theme h3 { margin: 0 0 10px; }
 .theme .num { color: var(--accent); font-weight: 600; font-size: 15px; letter-spacing: .06em; margin-right: 10px; }
-.theme p { font-size: 16.5px; }
+.theme p { font-size: 17px; line-height: 1.7; }
 .related { font-size: 15px !important; color: var(--muted); }
 .related a { color: var(--link); border-bottom: 1px solid var(--link-line); }
 
 .methods { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 36px; margin-top: 6px; }
 .methods .m { padding-top: 16px; border-top: 1px solid var(--rule); }
-.methods .m p { font-size: 15.5px; line-height: 1.62; margin: 0; color: var(--ink-soft); }
+.methods .m p { font-size: 17px; line-height: 1.7; margin: 0; color: var(--ink-soft); }
 
 .jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
 .jump a, .pill {
@@ -456,7 +456,7 @@ footer { text-align: center; color: var(--faint); font-size: 13.5px; padding: 6p
 .feature { padding: 22px 0 8px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 8px 0 8px; }
 .feature .when { color: var(--accent); font-weight: 600; font-size: 14.5px; margin: 0; }
 .feature h3 { margin: 8px 0 12px; }
-.feature p { font-size: 16.5px; }
+.feature p { font-size: 17px; }
 
 a:focus-visible, .btn:focus-visible, .theme-toggle:focus-visible, .nav-links a:focus-visible, .metric:focus-visible {
   outline: 2px solid var(--focus);
@@ -651,7 +651,7 @@ h3.sec { margin-top: 40px; }
 
 /* Option A: Systems & Methods text in its current 2 x 2 arrangement, photos in a row along the bottom */
 .methods.methods-wide { gap: 26px 48px; }
-.methods.methods-wide .m p { font-size: 16px; }
+.methods.methods-wide .m p { font-size: 17px; }
 .bottom-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -672,7 +672,7 @@ h3.sec { margin-top: 40px; }
 .mrow:first-child { padding-top: 10px; border-top: 0; }
 .mrow:last-child { padding-bottom: 4px; }
 .mrow .m h4 { font-size: 19px; margin: 0 0 8px; }
-.mrow .m p { font-size: 16px; line-height: 1.62; margin: 0; color: var(--ink-soft); }
+.mrow .m p { font-size: 17px; line-height: 1.7; margin: 0; color: var(--ink-soft); }
 .mrow > figure.media { width: 100%; }
 
 /* Code-related placeholder for the Nutrient Network site photo */
@@ -1549,7 +1549,7 @@ img.zoomable { cursor: zoom-in; }
 .summary-list h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.35; text-wrap: balance; }
 .summary-list h3 a { color: var(--ink); text-decoration: none; }
 .summary-list h3 a:hover { color: var(--accent); }
-.summary-teaser { color: var(--muted); font-size: 16px; max-width: 62ch; margin: 0 auto; }
+.summary-teaser { color: var(--muted); font-size: 17px; max-width: 62ch; margin: 0 auto; }
 .post { text-align: center; }
 .post-kicker { color: var(--accent); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
 .post-title { text-wrap: balance; }
@@ -1557,7 +1557,7 @@ img.zoomable { cursor: zoom-in; }
 .post-citation { max-width: 68ch; margin: 0 auto 6px; line-height: 1.6; }
 .post-note { color: var(--muted); font-style: italic; font-size: 14.5px; margin: 6px 0 0; }
 .post-links { justify-content: center; margin-top: 14px; }
-.post-summary { text-align: left; max-width: 66ch; margin: 26px auto 0; font-size: 17.5px; line-height: 1.7; }
+.post-summary { text-align: left; max-width: 66ch; margin: 26px auto 0; font-size: 17px; line-height: 1.7; }
 .post-figure { max-width: 640px; margin: 30px auto 0; }
 .post-figure img { width: 100%; height: auto; }
 .post-back { margin-top: 30px; }
@@ -1844,3 +1844,6 @@ html:root .card.selected-pubs .selected-pub-plain {
   .enlarge-cue .cue-click { display: none; }
   .enlarge-cue .cue-tap { display: inline; }
 }
+
+/* Same-size enlarge cue everywhere (overrides section paragraph sizes) */
+p.enlarge-cue, .card p.enlarge-cue, .theme p.enlarge-cue { font-size: 12.5px; line-height: 1.4; margin: 6px 0 0; }
