@@ -1566,15 +1566,13 @@ img.zoomable { cursor: zoom-in; }
 .key-finding { font-weight: 600; color: #1e3a28; }
 
 /* Homepage mentoring outcomes strip */
-.home-frame .card.mentoring-home .mentor-stats,
-.card.mentoring-sec .mentor-stats {
+.home-frame .card.mentoring-home .mentor-stats, .card.mentoring-sec .mentor-stats, .home-frame .card.teaching-home .mentor-stats {
   margin-top: 28px;
   padding-top: 22px;
   border-top: 1px solid var(--rule);
   text-align: center;
 }
-.home-frame .card.mentoring-home p.mentor-stats-label,
-.card.mentoring-sec p.mentor-stats-label {
+.home-frame .card.mentoring-home p.mentor-stats-label, .card.mentoring-sec p.mentor-stats-label, .home-frame .card.teaching-home p.mentor-stats-label {
   margin: 0 0 18px;
   font-size: 12px;
   line-height: 1.5;
@@ -1583,7 +1581,7 @@ img.zoomable { cursor: zoom-in; }
   text-transform: uppercase;
   color: var(--muted);
 }
-.home-frame .mentor-stats-grid , .mentoring-sec .mentor-stats-grid {
+.home-frame .mentor-stats-grid, .mentoring-sec .mentor-stats-grid, .home-frame .teaching-home .mentor-stats-grid {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1591,22 +1589,22 @@ img.zoomable { cursor: zoom-in; }
   grid-template-columns: repeat(3, 1fr);
   row-gap: 22px;
 }
-.home-frame .mentor-stats-grid li , .mentoring-sec .mentor-stats-grid li {
+.home-frame .mentor-stats-grid li, .mentoring-sec .mentor-stats-grid li, .home-frame .teaching-home .mentor-stats-grid li {
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 0 12px;
   border-left: 1px solid var(--rule);
 }
-.home-frame .mentor-stats-grid li:nth-child(3n+1) , .mentoring-sec .mentor-stats-grid li:nth-child(3n+1) { border-left: 0; }
-.home-frame .mentor-stats-grid .ms-num , .mentoring-sec .mentor-stats-grid .ms-num {
+.home-frame .mentor-stats-grid li:nth-child(3n+1), .mentoring-sec .mentor-stats-grid li:nth-child(3n+1), .home-frame .teaching-home .mentor-stats-grid li:nth-child(3n+1) { border-left: 0; }
+.home-frame .mentor-stats-grid .ms-num, .mentoring-sec .mentor-stats-grid .ms-num, .home-frame .teaching-home .mentor-stats-grid .ms-num {
   font-size: 40px;
   line-height: 1.05;
   font-weight: 600;
   color: var(--heading);
   font-variant-numeric: lining-nums tabular-nums;
 }
-.home-frame .mentor-stats-grid .ms-lab , .mentoring-sec .mentor-stats-grid .ms-lab {
+.home-frame .mentor-stats-grid .ms-lab, .mentoring-sec .mentor-stats-grid .ms-lab, .home-frame .teaching-home .mentor-stats-grid .ms-lab {
   margin-top: 6px;
   max-width: 16ch;
   font-size: 13px;
@@ -1614,9 +1612,9 @@ img.zoomable { cursor: zoom-in; }
   color: var(--muted);
 }
 @media (max-width: 560px) {
-  .home-frame .mentor-stats-grid , .mentoring-sec .mentor-stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .home-frame .mentor-stats-grid li , .mentoring-sec .mentor-stats-grid li { border-left: 0; }
-  .home-frame .mentor-stats-grid .ms-num , .mentoring-sec .mentor-stats-grid .ms-num { font-size: 34px; }
+  .home-frame .mentor-stats-grid, .mentoring-sec .mentor-stats-grid, .home-frame .teaching-home .mentor-stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .home-frame .mentor-stats-grid li, .mentoring-sec .mentor-stats-grid li, .home-frame .teaching-home .mentor-stats-grid li { border-left: 0; }
+.home-frame .mentor-stats-grid .ms-num, .mentoring-sec .mentor-stats-grid .ms-num, .home-frame .teaching-home .mentor-stats-grid .ms-num { font-size: 34px; }
 }
 
 /* Square corners to match the rectangular sidebar band */
@@ -1847,3 +1845,57 @@ html:root .card.selected-pubs .selected-pub-plain {
 
 /* Same-size enlarge cue everywhere (overrides section paragraph sizes) */
 p.enlarge-cue, .card p.enlarge-cue, .theme p.enlarge-cue { font-size: 12.5px; line-height: 1.4; margin: 6px 0 0; }
+
+/* Blog: Writing and Publication Summaries as separate cards */
+.blog-writing > h2, .blog-summaries > h2 { text-align: center; }
+main > section.blog-summaries { margin-bottom: 22px; }
+.blog-writing .feature + .feature { border-top: 0; margin-top: 0; }
+
+/* Teaching: courses as instructor of record */
+
+.philosophy-sec h2.sm,
+.philosophy-sec h3 { text-align: center; }
+.course-def h4 { margin: 0 0 6px; font-size: 20px; line-height: 1.3; }
+.course-defs { margin-top: 8px; border-top: 1px solid var(--rule); }
+.course-def { display: grid; grid-template-columns: 250px 1fr; gap: 28px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+.course-code { margin: 0 0 4px; color: var(--accent); font-weight: 600; font-size: 14.5px; }
+.course-terms { margin: 4px 0 0; color: var(--muted); font-size: 15.5px; }
+.course-detail > p { margin: 0 0 10px; font-size: 17px; line-height: 1.6; }
+.course-detail dl { margin: 0; }
+.course-detail dl > div { display: grid; grid-template-columns: 108px 1fr; gap: 12px; padding: 7px 0; border-top: 1px solid var(--rule); }
+.course-detail dt { margin: 0; color: var(--accent); font-weight: 600; font-size: 14.5px; }
+.course-detail dd { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink-soft); }
+@media (max-width: 760px) {
+  .course-def { grid-template-columns: 1fr; gap: 10px; }
+  .course-detail dl > div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+@media (min-width: 1280px) {
+  .wrap:has(#content .philosophy-sec) { max-width: 1408px; }
+  .philosophy-sec .course-def { grid-template-columns: 236px minmax(0, 1fr); }
+  .philosophy-sec .course-detail dl > div { grid-template-columns: 90px minmax(0, 1fr); }
+}
+
+/* Homepage Teaching: student evaluation outcomes */
+.home-frame .card.teaching-home > .mentor-stats {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  width: 100%;
+  min-width: 0;
+}
+.home-frame .card.teaching-home .mentor-stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.home-frame .card.teaching-home .mentor-stats-grid li { border-left: 1px solid var(--rule); }
+.home-frame .card.teaching-home .mentor-stats-grid li:first-child { border-left: 0; }
+.home-frame .card.teaching-home .mentor-stats-grid .ms-num { white-space: nowrap; }
+.home-frame .card.teaching-home .mentor-stats-grid .ms-lab { max-width: 22ch; }
+
+@media (max-width: 1279px) {
+  .home-frame .card.teaching-home > .mentor-stats { order: 4; align-self: stretch; }
+}
+@media (max-width: 1080px) {
+  .home-frame .card.teaching-home .mentor-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-frame .card.teaching-home .mentor-stats-grid li:nth-child(odd) { border-left: 0; }
+}
+@media (max-width: 560px) {
+  .home-frame .card.teaching-home .mentor-stats-grid li { border-left: 0; }
+}
