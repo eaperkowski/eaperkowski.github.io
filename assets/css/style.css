@@ -1844,3 +1844,6 @@ html:root .card.selected-pubs .selected-pub-plain {
   .enlarge-cue .cue-click { display: none; }
   .enlarge-cue .cue-tap { display: inline; }
 }
+
+/* Publications: per-paper Read more link to the summary post */
+.pubs .cite .read-more { display: table; margin-top: 8px; font-weight: 500; }
