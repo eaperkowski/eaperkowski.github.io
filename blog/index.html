@@ -25,7 +25,7 @@ og_image_alt: "Publication summaries and writing by Evan A. Perkowski"
   <li class="summary-item{% if post.figure %} has-thumb{% endif %}">
     {% if post.figure %}
     <a class="summary-thumb" href="{{ post.url | relative_url }}" aria-hidden="true" tabindex="-1">
-      <img src="{{ post.figure | relative_url }}" alt="" loading="lazy" decoding="async">
+      <img src="{{ post.figure_full | default: post.figure | split: '/' | last | prepend: '/images/thumbs/' | relative_url }}" alt="" loading="lazy" decoding="async">
     </a>
     {% endif %}
     <div class="summary-body">

@@ -10,7 +10,7 @@ journal: "Tree Physiology"
 year: 2025
 teaser: "Photosynthetic least-cost theory proposes that plants carry out photosynthesis at the lowest combined investment in nutrients and water, and predicts that greater nutrient availability should allow similar photosynthetic rates with less water loss."
 pdf: "/files/papers/2025_perkowski_treePhysiology.pdf"
-figure: "/images/fig_perkowski2025_tp_fig4a-fig3e-aligned.png"
+figure: "/images/thumbs/fig_perkowski2025_tp_fig4a-fig3e-aligned-1440.png"
 figure_full: "/images/fig_perkowski2025_tp_fig4a-fig3e-aligned.png"
 figure_alt: "(A) Sugar maple leaf internal-to-ambient carbon dioxide ratio against leaf nitrogen, and (B) the ratio of leaf nitrogen to that carbon dioxide ratio against soil nitrogen"
 figure_caption: "Adapted from Perkowski et al. 2025, <i>Tree Physiology</i>. (A) The leaf internal-to-ambient carbon dioxide ratio against leaf nitrogen (Figure 4, panel A), and (B) the ratio of leaf nitrogen to that carbon dioxide ratio against soil nitrogen (Figure 3, panel E), in sugar maple."

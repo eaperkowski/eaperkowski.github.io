@@ -10,7 +10,7 @@ journal: "Journal of Experimental Botany"
 year: 2021
 teaser: "Plants acquire nitrogen by allocating carbon belowground to build roots and sustain microbial associations."
 pdf: "/files/papers/2021_perkowski_jxb.pdf"
-figure: "/images/fig_perkowski2021_jxb_fig1-left-right.png"
+figure: "/images/thumbs/fig_perkowski2021_jxb_fig1-left-right-1440.png"
 figure_full: "/images/fig_perkowski2021_jxb_fig1-left-right.png"
 figure_alt: "Carbon cost to acquire nitrogen across nitrogen fertilization and shade cover in cotton, on the left, and soybean, on the right"
 figure_caption: "The left and right panels of Figure 1 from Perkowski et al. 2021, <i>Journal of Experimental Botany</i>. Carbon cost to acquire nitrogen in cotton and soybean across nitrogen fertilization and shade cover."

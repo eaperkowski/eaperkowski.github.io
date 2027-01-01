@@ -1817,3 +1817,30 @@ html:root .nav-links.has-glide a.current:hover { background: var(--nav-current-b
     gap: 20px;
   }
 }
+
+
+/* Plain-language line under homepage selected publications */
+html:root .card.selected-pubs .selected-pub-plain {
+  display: block;
+  margin-top: 6px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Subtle cue that a figure opens in the lightbox */
+.enlarge-cue {
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: center;
+}
+.enlarge-cue .cue-tap { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .enlarge-cue .cue-click { display: none; }
+  .enlarge-cue .cue-tap { display: inline; }
+}

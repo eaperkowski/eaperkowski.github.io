@@ -45,6 +45,15 @@
     img.setAttribute('role', 'button');
     img.setAttribute('aria-haspopup', 'dialog');
     img.setAttribute('aria-label', (img.alt ? img.alt + '. ' : '') + 'Enlarge figure');
+    var fig = img.closest('figure');
+    if (fig && !fig.querySelector('.enlarge-cue')) {
+      var cue = document.createElement('p');
+      cue.className = 'enlarge-cue';
+      cue.innerHTML = '<span class="cue-click">Click to enlarge</span><span class="cue-tap">Tap to enlarge</span>';
+      var ph = img.closest('.ph');
+      if (ph && ph.parentNode === fig) ph.insertAdjacentElement('afterend', cue);
+      else img.insertAdjacentElement('afterend', cue);
+    }
     img.addEventListener('click', function () { open(img); });
     img.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }

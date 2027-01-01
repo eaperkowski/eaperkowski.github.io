@@ -10,7 +10,7 @@ journal: "Journal of Experimental Botany"
 year: 2025
 teaser: "Plants often respond to rising atmospheric CO<sub>2</sub> by reducing leaf nitrogen content and photosynthetic capacity, while net photosynthesis and growth increase."
 pdf: "/files/papers/2025_perkowski_jxb.pdf"
-figure: "/images/full/fig_perkowski2025_fig2b.png"
+figure: "/images/thumbs/fig_perkowski2025_fig2b-1440.png"
 figure_full: "/images/full/fig_perkowski2025_fig2b.png"
 figure_alt: "Apparent maximum rate of Rubisco carboxylation at 25 °C across nine soil nitrogen fertilization treatments under elevated and ambient CO2"
 figure_caption: "Figure from Perkowski et al. 2025, <i>Journal of Experimental Botany</i>."

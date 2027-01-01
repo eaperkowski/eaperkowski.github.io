@@ -10,7 +10,7 @@ journal: "Functional Ecology"
 year: 2026
 teaser: "Many invasive plants release allelopathic compounds that disrupt the fungal symbioses of native species, but it has been unclear whether the resulting reductions in photosynthesis reflect lower photosynthetic capacity, or how these effects change through the growing season."
 pdf: "/files/papers/2026_perkowski_fe.pdf"
-figure: "/images/fig_perkowski2026_fe_fig3c-fig2f-aligned-v3.png"
+figure: "/images/thumbs/fig_perkowski2026_fe_fig3c-fig2f-aligned-v3-1440.png"
 figure_full: "/images/fig_perkowski2026_fe_fig3c-fig2f-aligned-v3.png"
 figure_alt: "(A) Jmax25 in Trillium and (B) stomatal limitation in Maianthemum racemosum across tree canopy status and garlic mustard treatment"
 figure_caption: "Adapted from Perkowski et al. 2026, <i>Functional Ecology</i> (CC BY 4.0). (A) <i>J</i><sub>max25</sub> in <i>Trillium</i> spp. (Figure 3, panel c), and (B) stomatal limitation in <i>Maianthemum racemosum</i> (Figure 2, panel f), across tree canopy status and garlic mustard treatment."
