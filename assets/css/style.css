@@ -1899,3 +1899,87 @@ main > section.blog-summaries { margin-bottom: 22px; }
 @media (max-width: 560px) {
   .home-frame .card.teaching-home .mentor-stats-grid li { border-left: 0; }
 }
+
+/* Teaching: syllabus links */
+.card .course-id p.course-syllabus { margin: 8px 0 0; font-size: 14.5px; line-height: 1.5; }
+
+/* Mentoring: undergraduate mentee highlights */
+.card.mentee-highlights > h2 { text-align: center; }
+.card.mentee-highlights > p.mentee-intro { text-align: center; margin: 0 auto 30px; max-width: none; }
+.mentee-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mentee-grid > .mentee { min-width: 0; text-align: center; padding: 30px 30px 28px; border-top: 1px solid var(--rule); }
+.mentee-grid > .mentee:nth-child(odd) { border-right: 1px solid var(--rule); }
+html:root .card.mentee-highlights img.mentee-photo {
+  display: block; width: 120px; height: 120px; max-width: 100%;
+  margin: 0 auto 16px; border-radius: 50% !important;
+  object-fit: cover; box-shadow: none; border: 0;
+}
+.card.mentee-highlights .mentee h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.3; text-align: center; }
+html:root .card.mentee-highlights p.mentee-role { margin: 0 0 16px; font-size: 13.5px; line-height: 1.5; color: var(--muted); text-align: center; }
+.card.mentee-highlights p.mentee-text { margin: 0; font-size: 17px; line-height: 1.6; text-align: center; }
+
+@media (max-width: 760px) {
+  .mentee-grid { grid-template-columns: minmax(0, 1fr); }
+  .mentee-grid > .mentee, .mentee-grid > .mentee:nth-child(odd) { padding: 26px 0; border-right: 0; }
+  .mentee-grid > .mentee:last-child { padding-bottom: 0; }
+}
+
+/* Alternative D: portrait tabs */
+.card.mentee-highlights .mentee-tabs {
+ display: flex; justify-content: center; gap: 32px;
+ padding: 26px 0 24px; border-top: 1px solid var(--rule);
+ border-bottom: 1px solid var(--rule);
+}
+.card.mentee-highlights .mentee-tabs[hidden] { display: none; }
+.card.mentee-highlights button.mentee-tab {
+ appearance: none; background: none; border: 0; border-radius: 0;
+ margin: 0; padding: 4px; width: 112px; cursor: pointer;
+ font-family: inherit; font-size: 16px; line-height: 1.4;
+ color: var(--ink-soft); text-align: center; box-shadow: none;
+}
+html:root .card.mentee-highlights .mentee-tabs img.mentee-photo {
+ width: 96px; height: 96px; margin: 0 auto 12px;
+ opacity: .6; outline: 1px solid transparent; outline-offset: 4px;
+}
+.card.mentee-highlights .mentee-tab[aria-selected="true"] {
+ color: var(--heading); font-weight: 600;
+}
+html:root .card.mentee-highlights .mentee-tab[aria-selected="true"] img.mentee-photo {
+ opacity: 1; outline: 1.5px solid #235233;
+}
+.card.mentee-highlights .mentee-tab:hover img.mentee-photo { opacity: 1; }
+.card.mentee-highlights .mentee-tab:focus-visible,
+.card.mentee-highlights .mentee-panel:focus-visible {
+ outline: 2px solid var(--link); outline-offset: 3px;
+}
+.card.mentee-highlights .mentee-panel {
+ text-align: center; padding: 28px 0; border-top: 1px solid var(--rule);
+}
+.card.mentee-highlights .mentee-panel[hidden] { display: none; }
+.card.mentee-highlights.mentee-tabs-enabled .mentee-panel {
+ border-top: 0; padding: 28px 0 0; min-height: 270px;
+}
+html:root .card.mentee-highlights.mentee-tabs-enabled .mentee-panel img.mentee-photo { display: none; }
+html:root .card.mentee-highlights p.mentee-headline {
+ font-size: 20px; line-height: 1.35; font-weight: 600;
+ letter-spacing: -.015em; color: var(--heading); text-align: center;
+ margin: 18px 0 14px;
+}
+.card.mentee-highlights .mentee-panel p.mentee-text { max-width: 78ch; margin: 0 auto; }
+
+@keyframes mentee-fade { from { opacity: 0; } to { opacity: 1; } }
+.card.mentee-highlights .mentee-panel.is-entering { animation: mentee-fade 150ms ease; }
+
+@media (max-width: 760px) {
+ .card.mentee-highlights .mentee-tabs { gap: 10px; padding: 20px 0; }
+ .card.mentee-highlights button.mentee-tab { flex: 1 1 0; min-width: 0; width: auto; padding: 2px 0; font-size: 14px; }
+ html:root .card.mentee-highlights .mentee-tabs img.mentee-photo {
+   width: 100%; height: auto; max-width: 64px; aspect-ratio: 1 / 1;
+   margin-bottom: 10px; outline-offset: 3px;
+ }
+ .card.mentee-highlights.mentee-tabs-enabled .mentee-panel { min-height: 0; padding-top: 24px; }
+ html:root .card.mentee-highlights p.mentee-headline { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .card.mentee-highlights .mentee-panel.is-entering { animation: none; }
+}

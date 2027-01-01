@@ -26,4 +26,99 @@ description: "Mentoring philosophy and outcomes of Evan A. Perkowski at Texas Te
 </div>
 </section>
 
+<section class="card glass mentee-highlights" id="mentee-highlights" aria-labelledby="mentee-highlights-title">
+<h2 class="sm" id="mentee-highlights-title">Undergraduate Mentee Highlights</h2>
+<p class="mentee-intro">Research by undergraduate students in greenhouse experiments, field studies, and ongoing collaborative projects.</p>
+<div class="mentee-tabs" role="tablist" aria-label="Undergraduate mentees" hidden>
+  <button type="button" class="mentee-tab" role="tab" id="mentee-tab-joseph-terrones" aria-controls="mentee-panel-joseph-terrones" aria-label="Joseph Terrones" aria-selected="true" tabindex="0">
+    <img class="mentee-photo" loading="eager" decoding="async" width="120" height="120" src="{{ '/images/mentees/joseph-terrones.webp' | relative_url }}" alt=""><span>Joseph</span>
+  </button>
+  <button type="button" class="mentee-tab" role="tab" id="mentee-tab-hannah-german" aria-controls="mentee-panel-hannah-german" aria-label="Hannah German" aria-selected="false" tabindex="-1">
+    <img class="mentee-photo" loading="eager" decoding="async" width="120" height="120" src="{{ '/images/mentees/hannah-german.webp' | relative_url }}" alt=""><span>Hannah</span>
+  </button>
+  <button type="button" class="mentee-tab" role="tab" id="mentee-tab-ava-payne" aria-controls="mentee-panel-ava-payne" aria-label="Ava Payne" aria-selected="false" tabindex="-1">
+    <img class="mentee-photo" loading="eager" decoding="async" width="120" height="120" src="{{ '/images/mentees/ava-payne.webp' | relative_url }}" alt=""><span>Ava</span>
+  </button>
+  <button type="button" class="mentee-tab" role="tab" id="mentee-tab-niyomi-meynari" aria-controls="mentee-panel-niyomi-meynari" aria-label="Niyomi Meynari" aria-selected="false" tabindex="-1">
+    <img class="mentee-photo" loading="eager" decoding="async" width="120" height="120" src="{{ '/images/mentees/niyomi-meynari.webp' | relative_url }}" alt=""><span>Niyomi</span>
+  </button>
+</div>
+<div class="mentee-panels">
+<article class="mentee mentee-panel" id="mentee-panel-joseph-terrones">
+  <img class="mentee-photo" loading="lazy" decoding="async" width="120" height="120" src="{{ '/images/mentees/joseph-terrones.webp' | relative_url }}" alt="Portrait of Joseph Terrones">
+  <h3>Joseph Terrones</h3>
+  <p class="mentee-role">Texas Tech University undergraduate &middot; Honors thesis<br>2022&ndash;2023 &middot; Graduated</p>
+  <p class="mentee-headline">Honors thesis on symbiotic nitrogen fixation, published in <i>AoB PLANTS</i></p>
+  <p class="mentee-text">Joseph tested whether nitrogen acquisition strategy explained the species differences in my 2021 study by manipulating soil nitrogen and inoculation with <i>Bradyrhizobium japonicum</i> in soybean (<i>Glycine max</i>). He found that carbon costs of nitrogen acquisition responded less to nitrogen fertilization under symbiotic nitrogen fixation. The work was published in <i>AoB PLANTS</i> (2024) and featured on the journal&rsquo;s notable papers list. <a class="inline" href="https://doi.org/10.1093/aobpla/plae051">Read the paper</a>.</p>
+</article>
+<article class="mentee mentee-panel" id="mentee-panel-hannah-german">
+  <img class="mentee-photo" loading="lazy" decoding="async" width="120" height="120" src="{{ '/images/mentees/hannah-german.webp' | relative_url }}" alt="Portrait of Hannah German">
+  <h3>Hannah German</h3>
+  <p class="mentee-role">Texas Tech University undergraduate &middot; TrUE Scholar<br>2021&ndash;2024 &middot; Graduated</p>
+  <p class="mentee-headline">Field research on native understory plants and an analysis of nutrient effects on plant diversity</p>
+  <p class="mentee-text">As a field technician in Pittsburgh, Hannah collected about 300 gas exchange curves that allowed us to derive carbon budgets for native understory plants growing with and without garlic mustard (<i>Alliaria petiolata</i>), and she co-authored Joseph&rsquo;s <i>AoB PLANTS</i> paper. Her own research used Nutrient Network data to show that nutrient addition modified plant diversity through increased dominance of annual forbs, which she presented at the Ecological Society of America Annual Meeting.</p>
+</article>
+<article class="mentee mentee-panel" id="mentee-panel-ava-payne">
+  <img class="mentee-photo" loading="lazy" decoding="async" width="120" height="120" src="{{ '/images/mentees/ava-payne.webp' | relative_url }}" alt="Portrait of Ava Payne">
+  <h3>Ava Payne</h3>
+  <p class="mentee-role">Texas Tech University undergraduate &middot; TrUE Scholar<br>2025&ndash;present</p>
+  <p class="mentee-headline">Pilot study in corn seedlings confirming the robustness of a split-pot design</p>
+  <p class="mentee-text">Ava led a pilot study in corn (<i>Zea mays</i>) seedlings showing that isotopically labeled nitrogen does not leak across our split-pot design, confirming that the design is robust. She presented this work, with practical recommendations for avoiding inter-pot leakage, at the 2026 Ecological Society of America Annual Meeting, and she plays a key role in the ongoing Trillium Trail pot experiment.</p>
+</article>
+<article class="mentee mentee-panel" id="mentee-panel-niyomi-meynari">
+  <img class="mentee-photo" loading="lazy" decoding="async" width="120" height="120" src="{{ '/images/mentees/niyomi-meynari.webp' | relative_url }}" alt="Portrait of Niyomi Meynari">
+  <h3>Niyomi Meynari</h3>
+  <p class="mentee-role">Texas Tech University undergraduate &middot; TrUE Scholar<br>2025&ndash;present</p>
+  <p class="mentee-headline">Independent experiment examining nitrogen, phosphorus, and inoculation in soybean</p>
+  <p class="mentee-text">Niyomi is heavily involved in the Trillium Trail pot experiment and presented whole-plant traits from its first iteration at the Ecological Society of America Annual Meeting. She is now conducting an independent nitrogen-by-phosphorus-by-inoculation experiment in soybean (<i>Glycine max</i>).</p>
+</article>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('mentee-highlights');
+  if (!root) return;
+  var list = root.querySelector('.mentee-tabs');
+  var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+
+  function select(index, focus) {
+    tabs.forEach(function (tab, i) {
+      var active = i === index;
+      var panel = document.getElementById(tab.getAttribute('aria-controls'));
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      tab.tabIndex = active ? 0 : -1;
+      panel.hidden = !active;
+      if (!active) panel.classList.remove('is-entering');
+    });
+    var panel = document.getElementById(tabs[index].getAttribute('aria-controls'));
+    panel.classList.remove('is-entering');
+    void panel.offsetWidth;
+    panel.classList.add('is-entering');
+    if (focus) tabs[index].focus();
+  }
+
+  tabs.forEach(function (tab, i) {
+    var panel = document.getElementById(tab.getAttribute('aria-controls'));
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    panel.setAttribute('tabindex', '0');
+    panel.hidden = i !== 0;
+    tab.addEventListener('click', function () { select(i, false); });
+    tab.addEventListener('keydown', function (event) {
+      var next = null;
+      if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      if (next !== null) {
+        event.preventDefault();
+        select(next, true);
+      }
+    });
+  });
+  root.classList.add('mentee-tabs-enabled');
+  list.hidden = false;
+})();
+</script>
+</section>
+
 <div class="pages"><a href="{{ '/teaching/' | relative_url }}">Teaching &rarr;</a><a href="{{ '/research/' | relative_url }}">Research &rarr;</a><a href="{{ '/cv/' | relative_url }}">CV &rarr;</a></div>
