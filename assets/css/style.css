@@ -1871,7 +1871,7 @@ main > section.blog-summaries { margin-bottom: 22px; }
 }
 
 @media (min-width: 1280px) {
-  .wrap:has(#content .philosophy-sec) { max-width: 1408px; }
+  .wrap { max-width: 1408px; }
   .philosophy-sec .course-def { grid-template-columns: 236px minmax(0, 1fr); }
   .philosophy-sec .course-detail dl > div { grid-template-columns: 90px minmax(0, 1fr); }
 }
