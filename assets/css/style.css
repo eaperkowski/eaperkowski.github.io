@@ -1998,12 +1998,13 @@ html:root .card.mentee-highlights p.mentee-headline {
 .card h2 { margin-bottom: var(--sp-4); }
 .pages { margin-top: 0; }
 
-/* 2. Centered page titles and section headings, except on the Research page */
-main .card:not(.research-sec):not(.themes-sec):not(.methods-sec):not(.future-sec):not(.open-sec) > h2,
-main .card:not(.research-sec):not(.themes-sec):not(.methods-sec):not(.future-sec):not(.open-sec) h2.sm,
-main .card:not(.research-sec):not(.themes-sec):not(.methods-sec):not(.future-sec):not(.open-sec) > h3,
-main article.card > h2,
-main article.card > h3 { text-align: center; }
+/* 2. Centered page titles and section headings, except on the Research page.
+   The homepage keeps its original heading alignment. */
+:where(.frame:not(.home-frame)) main .card:not(.research-sec):not(.themes-sec):not(.methods-sec):not(.future-sec):not(.open-sec) > h2,
+:where(.frame:not(.home-frame)) main .card:not(.research-sec):not(.themes-sec):not(.methods-sec):not(.future-sec):not(.open-sec) h2.sm,
+:where(.frame:not(.home-frame)) main .card:not(.research-sec):not(.themes-sec):not(.methods-sec):not(.future-sec):not(.open-sec) > h3,
+:where(.frame:not(.home-frame)) main article.card > h2,
+:where(.frame:not(.home-frame)) main article.card > h3 { text-align: center; }
 
 /* 4. One body text size: 17px / 1.7 on desktop and tablet, 16px / 1.7 on phones */
 .about-home p:not(.about-lead):not(.about-quicklinks),
