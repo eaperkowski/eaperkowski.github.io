@@ -30,16 +30,16 @@ description: "Mentoring philosophy and outcomes of Evan A. Perkowski at Texas Te
 <h2 class="sm" id="mentee-highlights-title">Undergraduate Mentee Highlights</h2>
 <p class="mentee-intro">Research by undergraduate students in greenhouse experiments, field studies, and ongoing collaborative projects.</p>
 <div class="mentee-tabs" role="tablist" aria-label="Undergraduate mentees" hidden>
-  <button type="button" class="mentee-tab" role="tab" id="mentee-tab-joseph-terrones" aria-controls="mentee-panel-joseph-terrones" aria-label="Joseph Terrones" aria-selected="true" tabindex="0">
+  <button type="button" class="mentee-tab" role="tab" id="mentee-tab-joseph-terrones" data-anchor="joseph-terrones" aria-controls="mentee-panel-joseph-terrones" aria-label="Joseph Terrones" aria-selected="true" tabindex="0">
     <img class="mentee-photo" loading="eager" decoding="async" width="120" height="120" src="{{ '/images/mentees/joseph-terrones.webp' | relative_url }}" alt=""><span>Joseph</span>
   </button>
-  <button type="button" class="mentee-tab" role="tab" id="mentee-tab-hannah-german" aria-controls="mentee-panel-hannah-german" aria-label="Hannah German" aria-selected="false" tabindex="-1">
+  <button type="button" class="mentee-tab" role="tab" id="mentee-tab-hannah-german" data-anchor="hannah-german" aria-controls="mentee-panel-hannah-german" aria-label="Hannah German" aria-selected="false" tabindex="-1">
     <img class="mentee-photo" loading="eager" decoding="async" width="120" height="120" src="{{ '/images/mentees/hannah-german.webp' | relative_url }}" alt=""><span>Hannah</span>
   </button>
-  <button type="button" class="mentee-tab" role="tab" id="mentee-tab-ava-payne" aria-controls="mentee-panel-ava-payne" aria-label="Ava Payne" aria-selected="false" tabindex="-1">
+  <button type="button" class="mentee-tab" role="tab" id="mentee-tab-ava-payne" data-anchor="ava-payne" aria-controls="mentee-panel-ava-payne" aria-label="Ava Payne" aria-selected="false" tabindex="-1">
     <img class="mentee-photo" loading="eager" decoding="async" width="120" height="120" src="{{ '/images/mentees/ava-payne.webp' | relative_url }}" alt=""><span>Ava</span>
   </button>
-  <button type="button" class="mentee-tab" role="tab" id="mentee-tab-niyomi-meynari" aria-controls="mentee-panel-niyomi-meynari" aria-label="Niyomi Meynari" aria-selected="false" tabindex="-1">
+  <button type="button" class="mentee-tab" role="tab" id="mentee-tab-niyomi-meynari" data-anchor="niyomi-meynari" aria-controls="mentee-panel-niyomi-meynari" aria-label="Niyomi Meynari" aria-selected="false" tabindex="-1">
     <img class="mentee-photo" loading="eager" decoding="async" width="120" height="120" src="{{ '/images/mentees/niyomi-meynari.webp' | relative_url }}" alt=""><span>Niyomi</span>
   </button>
 </div>
@@ -66,6 +66,7 @@ description: "Mentoring philosophy and outcomes of Evan A. Perkowski at Texas Te
   <p class="mentee-text">Ava led a pilot study in corn (<i>Zea mays</i>) seedlings showing that isotopically labeled nitrogen does not leak across our split-pot design, confirming that the design is robust. She presented this work, with practical recommendations for avoiding inter-pot leakage, at the 2026 Ecological Society of America Annual Meeting, and she plays a key role in the ongoing Trillium Trail pot experiment.</p>
 </article>
 <article class="mentee mentee-panel" id="mentee-panel-niyomi-meynari">
+  <span id="niyomi-meynari" hidden></span>
   <img class="mentee-photo" loading="lazy" decoding="async" width="120" height="120" src="{{ '/images/mentees/niyomi-meynari.webp' | relative_url }}" alt="Portrait of Niyomi Meynari">
   <h3>Niyomi Meynari</h3>
   <p class="mentee-role">Texas Tech University undergraduate &middot; TrUE Scholar<br>2025&ndash;present</p>
@@ -117,6 +118,29 @@ description: "Mentoring philosophy and outcomes of Evan A. Perkowski at Texas Te
   });
   root.classList.add('mentee-tabs-enabled');
   list.hidden = false;
+
+  function hashIndex() {
+    var hash = window.location.hash.slice(1);
+    if (!hash) return -1;
+    try { hash = decodeURIComponent(hash); } catch (e) { return -1; }
+    for (var i = 0; i < tabs.length; i++) {
+      if (hash === tabs[i].getAttribute('data-anchor') ||
+          hash === tabs[i].id ||
+          hash === tabs[i].getAttribute('aria-controls')) return i;
+    }
+    return -1;
+  }
+
+  function openFromHash(selectTab) {
+    var index = hashIndex();
+    if (index === -1) return;
+    if (selectTab) select(index, false);
+    root.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
+  openFromHash(true);
+  window.addEventListener('hashchange', function () { openFromHash(true); });
+  window.addEventListener('load', function () { openFromHash(false); });
 })();
 </script>
 </section>
