@@ -2092,3 +2092,9 @@ main > section.blog-summaries { margin-bottom: 0; }
 @media (max-width: 374px) {
   .nav-links a { padding: 8px 8px; font-size: 13px; }
 }
+
+/* Research intro (CSS v=30): center the text block against the figure in the two-column desktop layout */
+@media (min-width: 1280px) {
+  .research-sec .block.withmedia.intro { align-items: center; }
+  .research-sec .block.intro > figure.media { margin-top: 0; }
+}
