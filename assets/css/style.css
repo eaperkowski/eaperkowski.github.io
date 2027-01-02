@@ -1983,3 +1983,111 @@ html:root .card.mentee-highlights p.mentee-headline {
 @media (prefers-reduced-motion: reduce) {
  .card.mentee-highlights .mentee-panel.is-entering { animation: none; }
 }
+
+/* ==========================================================================
+   Polish preview (CSS v=29): consistency fixes from the UI audit
+   ========================================================================== */
+:root {
+  /* spacing scale */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 40px; --sp-8: 48px;
+  /* type scale */
+  --fs-body: 17px; --fs-body-phone: 16px; --lh-body: 1.7;
+}
+
+/* 10. Spacing: page titles and section headings share one bottom margin; bottom page links use the card gap */
+.card h2 { margin-bottom: var(--sp-4); }
+.pages { margin-top: 0; }
+
+/* 2. Centered page titles and section headings, except on the Research page */
+main .card:not(.research-sec):not(.themes-sec):not(.methods-sec):not(.future-sec):not(.open-sec) > h2,
+main .card:not(.research-sec):not(.themes-sec):not(.methods-sec):not(.future-sec):not(.open-sec) h2.sm,
+main .card:not(.research-sec):not(.themes-sec):not(.methods-sec):not(.future-sec):not(.open-sec) > h3,
+main article.card > h2,
+main article.card > h3 { text-align: center; }
+
+/* 4. One body text size: 17px / 1.7 on desktop and tablet, 16px / 1.7 on phones */
+.about-home p:not(.about-lead):not(.about-quicklinks),
+.pubs .cite,
+.cv .what,
+.courses .what { font-size: var(--fs-body); line-height: var(--lh-body); }
+.lede, .research-sec p.lede, article.card > p.lede, .teaching-sec p.lede { line-height: var(--lh-body); }
+.course-detail > p, .course-detail dd,
+.card.mentee-highlights p.mentee-text { line-height: var(--lh-body); }
+@media (max-width: 560px) {
+  .about-home p:not(.about-lead):not(.about-quicklinks),
+  .pubs .cite,
+  .cv .what,
+  .courses .what,
+  .lede,
+  .research-sec p.lede,
+  .research-sec .block p,
+  .themes-sec .theme p,
+  .summary-teaser,
+  .post-summary, .post-summary p,
+  .course-detail > p, .course-detail dd,
+  .card.mentee-highlights p.mentee-text,
+  .feature p { font-size: var(--fs-body-phone); line-height: var(--lh-body); }
+}
+
+/* 5. Research theme and method headings are now h3, styled exactly as the former h4 */
+.card .theme h3 { margin: 0 0 6px; font-size: 17.5px; line-height: inherit; letter-spacing: -.015em; }
+.card .mrow .m h3 { margin: 0 0 8px; font-size: 19px; line-height: inherit; letter-spacing: -.015em; }
+
+/* 3. Publications citation metrics styled like the Teaching and Mentoring number panels */
+html:root .scholar-metrics { gap: 0; margin: var(--sp-5) 0 var(--sp-3); padding-top: 22px; border-top: 1px solid var(--rule); }
+html:root .scholar-metrics .metric,
+html:root .scholar-metrics .metric.glass {
+  align-items: center;
+  text-align: center;
+  padding: 0 var(--sp-3);
+  background: none;
+  border: 0;
+  border-left: 1px solid var(--rule);
+  border-radius: 0;
+  transition: none;
+}
+html:root .scholar-metrics .metric:first-child { border-left: 0; }
+html:root .scholar-metrics .metric:hover { transform: none; border-color: var(--rule); }
+html:root .scholar-metrics .metric:first-child:hover { border-left: 0; }
+html:root .scholar-metrics .metric .val {
+  font-size: 40px;
+  line-height: 1.05;
+  color: var(--heading);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+html:root .scholar-metrics .metric .lbl {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--muted);
+}
+@media (max-width: 700px) {
+  .scholar-metrics { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 560px) {
+  html:root .scholar-metrics .metric .val { font-size: 34px; }
+  html:root .scholar-metrics .metric { padding: 0 var(--sp-2); }
+}
+
+/* 7. Blog: standard gap between the two cards; Non-indexed Writing titles match Publication Summaries titles */
+main > section.blog-summaries { margin-bottom: 0; }
+.card.blog-writing .feature h3 { font-size: 20px; line-height: 1.35; text-wrap: balance; }
+
+/* 8. Sidebar Email icon: stretch the envelope vertically so it fills its box like the other icons */
+.sidebar .profile .ico-mail { overflow: visible; }
+
+/* 1. Phones: let the seven nav links wrap onto a second, centered row instead of clipping Blog and CV */
+@media (max-width: 480px) {
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 4px;
+  }
+  .nav-links a { padding: 8px 10px; font-size: 13.5px; }
+}
+@media (max-width: 374px) {
+  .nav-links a { padding: 8px 8px; font-size: 13px; }
+}
