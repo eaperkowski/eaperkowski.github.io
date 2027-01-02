@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% assign page_title = page.title | strip_html | append: ' | ' | append: site.title %}{% if page.nav == 'home' %}{% assign page_title = site.title | append: ' | Plant Ecophysiologist' %}{% endif %}
+{% assign page_title = page.title | strip_html | append: ' | ' | append: site.title %}
 {% assign og_img = page.og_image | default: '/images/og/home.jpg' %}
 {% assign og_alt = page.og_image_alt | default: page_title %}
 <title>{{ page_title }}</title>
